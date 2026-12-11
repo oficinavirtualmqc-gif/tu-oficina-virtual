@@ -7,12 +7,23 @@ import { crearSimulador, RESPUESTAS } from "./simulador.js";
 
 const vacio = { activar: false, motivo: "" };
 
-test("los 7 perfiles arman su oficina completa", async () => {
+test("todos los perfiles arman su oficina completa", async () => {
   for (const perfilId of Object.keys(PERFILES)) {
     const cliente = crearSimulador();
     const r = await armarOficina({ perfilId, respuestas: RESPUESTAS, cliente });
     assert.equal(r.estado, "lista", `${perfilId}: ${r.motivo}`);
     assert.deepEqual(Object.keys(r.resultados).sort(), PERFILES[perfilId].salas.map((s) => s.id).sort());
+  }
+});
+
+test("núcleo común: todos los perfiles traen plan de la semana, WhatsApp y redes", () => {
+  for (const [perfilId, perfil] of Object.entries(PERFILES)) {
+    const tipos = perfil.salas.map((s) => s.tipo);
+    for (const tipo of ["nala", "clientes", "redes"]) {
+      assert.ok(tipos.includes(tipo), `${perfilId} no tiene la sala de ${tipo}`);
+    }
+    const ids = perfil.salas.map((s) => s.id);
+    assert.equal(new Set(ids).size, ids.length, `${perfilId} repite una sala`);
   }
 });
 
