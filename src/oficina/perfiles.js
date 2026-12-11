@@ -1,5 +1,7 @@
-// Los 7 perfiles y sus salas, iguales a la demo de manosquecuentan.org/oficina-virtual.
+// Los perfiles y sus salas: los 7 de la demo de manosquecuentan.org/oficina-virtual más Infoproductor (Arely, 2026-12-11).
 // `tipo` dice qué personaje (agente) atiende la sala.
+// Núcleo común (decisión de Arely, 2026-12-11): todos los perfiles tienen Asistente personal
+// (plan de la semana), WhatsApp y redes. El resto de las salas es lo propio de cada giro.
 
 const sala = (id, nombre, tipo) => ({ id, nombre, tipo });
 
@@ -13,6 +15,17 @@ export const PERFILES = {
       sala("whatsapp", "Atención por WhatsApp", "clientes"),
       sala("diseno", "Diseño y multimedia", "multimedia"),
       sala("tienda", "Tienda en línea", "ml"),
+    ],
+  },
+  infoproductor: {
+    nombre: "Infoproductor (cursos y productos digitales)",
+    salas: [
+      sala("asistente", "Asistente personal", "nala"),
+      sala("catalogo", "Catálogo de cursos y productos digitales", "catalogo"),
+      sala("whatsapp", "Ventas y dudas por WhatsApp", "clientes"),
+      sala("redes", "Contenido que vende", "redes"),
+      sala("diseno", "Diseño de lanzamiento", "multimedia"),
+      sala("alumnos", "Bienvenida a alumnos", "jovenes"),
     ],
   },
   fundacion: {
@@ -49,6 +62,7 @@ export const PERFILES = {
   estetica: {
     nombre: "Estética, spa o barbería",
     salas: [
+      sala("asistente", "Asistente personal", "nala"),
       sala("agenda", "Agenda y citas", "perchi"),
       sala("redes", "Redes y promociones", "redes"),
       sala("catalogo", "Menú de servicios", "catalogo"),
@@ -58,6 +72,7 @@ export const PERFILES = {
   escuela: {
     nombre: "Escuela, academia o cursos",
     salas: [
+      sala("asistente", "Asistente personal", "nala"),
       sala("whatsapp", "Informes e inscripciones", "clientes"),
       sala("redes", "Difusión de cursos", "redes"),
       sala("alumnos", "Alumnos y tareas", "jovenes"),
@@ -67,6 +82,7 @@ export const PERFILES = {
   restaurante: {
     nombre: "Restaurante, café o comida",
     salas: [
+      sala("asistente", "Asistente personal", "nala"),
       sala("catalogo", "Menú digital", "catalogo"),
       sala("whatsapp", "Pedidos por WhatsApp", "clientes"),
       sala("redes", "Redes que antojan", "redes"),
