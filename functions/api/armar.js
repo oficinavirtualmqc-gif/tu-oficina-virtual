@@ -2,6 +2,7 @@
 // Responde en vivo (Server-Sent Events) para que el usuario vea a los personajes trabajar.
 
 import { armarYGuardar } from "../../src/servicio.js";
+import { visitanteDe } from "../../src/limites.js";
 
 export async function onRequestPost({ request, env }) {
   if (env.ALTO) {
@@ -21,7 +22,7 @@ export async function onRequestPost({ request, env }) {
 
   (async () => {
     try {
-      const r = await armarYGuardar(env, cuerpo.perfil, cuerpo.respuestas, { alEvento: (e) => enviar("paso", e) });
+      const r = await armarYGuardar(env, cuerpo.perfil, cuerpo.respuestas, { alEvento: (e) => enviar("paso", e), visitante: await visitanteDe(request) });
       await enviar("fin", { id: r.id, estado: r.estado, motivo: r.motivo, errores: r.errores, costo: r.costo, reutilizada: r.reutilizada ?? false });
     } catch (e) {
       await enviar("fin", { estado: "error", motivo: "Algo falló de nuestro lado. Intenta de nuevo en un momento." });

@@ -12,10 +12,14 @@ export class Emergencia extends Error {
   }
 }
 
-/** Costo en USD de una respuesta, a partir de su `usage`. */
-export function costoUsd(modelo, uso = {}) {
-  const p = PRECIOS[modelo];
-  if (!p) return 0;
+/**
+ * Costo en USD de una respuesta, a partir de su `usage`.
+ * Si el modelo que respondió no tiene precio (por ejemplo, un respaldo), se cobra al precio del modelo
+ * que se pidió; si tampoco hay, falla: un costo de 0 escondería el gasto y el tope no se activaría.
+ */
+export function costoUsd(modelo, uso = {}, modeloPedido = modelo) {
+  const p = PRECIOS[modelo] ?? PRECIOS[modeloPedido];
+  if (!p) throw new Error(`Sin precio registrado para el modelo ${modelo}: agrégalo en PRECIOS (src/oficina/modelos.js).`);
   const m = 1_000_000;
   return (
     ((uso.input_tokens ?? 0) * p.entrada +
@@ -61,20 +65,30 @@ export async function llamarAgente({ cliente, papel, prompt, entrada, esquema, m
     output_config: { effort: esfuerzo, format: { type: "json_schema", schema: esquema } },
   };
 
-  let respuesta;
-  if (CON_RESPALDO.has(modelo)) {
-    // Si el modelo se niega a responder, el servidor reintenta con un modelo de respaldo.
-    respuesta = await cliente.beta.messages.create({
-      ...peticion,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
-    });
-  } else {
-    respuesta = await cliente.messages.create(peticion);
-  }
+  const crear = () =>
+    CON_RESPALDO.has(modelo)
+      ? // Si el modelo se niega a responder, el servidor reintenta con un modelo de respaldo.
+        cliente.beta.messages.create({ ...peticion, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" })
+      : cliente.messages.create(peticion);
 
-  const costo = costoUsd(respuesta.model ?? modelo, respuesta.usage);
-  medidor.registrar({ quien, modelo, uso: respuesta.usage, costo });
+  // Hasta 2 intentos si la respuesta llega mal formada; cada intento se cobra y se mide.
+  for (let intento = 1; ; intento++) {
+    const respuesta = await crear();
+    const datos = leerRespuesta(respuesta, { modelo, quien, medidor });
+    if (datos !== MAL_FORMADA) {
+      // El agente apretó el botón de emergencia.
+      if (datos.emergencia?.activar) throw new Emergencia(datos.emergencia.motivo || "Sin motivo", quien);
+      return datos;
+    }
+    if (intento === 2) throw new Emergencia(`${quien} respondió dos veces con un formato que no se puede leer.`, quien);
+  }
+}
+
+const MAL_FORMADA = Symbol("mal formada");
+
+function leerRespuesta(respuesta, { modelo, quien, medidor }) {
+  const costo = costoUsd(respuesta.model ?? modelo, respuesta.usage, modelo);
+  medidor.registrar({ quien, modelo: respuesta.model ?? modelo, uso: respuesta.usage, costo });
 
   if (respuesta.stop_reason === "refusal") {
     throw new Emergencia(`El modelo se negó a hacer la tarea de ${quien}.`, quien);
@@ -82,12 +96,13 @@ export async function llamarAgente({ cliente, papel, prompt, entrada, esquema, m
   if (respuesta.stop_reason === "max_tokens") {
     throw new Error(`${quien}: la respuesta se cortó por límite de tokens.`);
   }
-  const bloque = respuesta.content.find((b) => b.type === "text");
-  const datos = JSON.parse(bloque?.text ?? "{}");
-
-  // El agente apretó el botón de emergencia.
-  if (datos.emergencia?.activar) throw new Emergencia(datos.emergencia.motivo || "Sin motivo", quien);
-  return datos;
+  const bloque = respuesta.content?.find((b) => b.type === "text");
+  try {
+    const datos = JSON.parse(bloque?.text ?? "");
+    return datos && typeof datos === "object" ? datos : MAL_FORMADA;
+  } catch {
+    return MAL_FORMADA;
+  }
 }
 
 /** Acumula tokens y costo de una oficina, y vigila el tope. */

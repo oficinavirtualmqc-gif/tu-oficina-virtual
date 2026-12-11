@@ -1,6 +1,7 @@
 // POST /mcp  → servidor MCP (JSON-RPC) para que otros agentes usen el producto.
 import { atenderMcp } from "../src/mcp.js";
-import { armarYGuardar, leerOficina } from "../src/servicio.js";
+import { armarYGuardar, leerOficina, vistaPublica } from "../src/servicio.js";
+import { visitanteDe } from "../src/limites.js";
 
 export async function onRequestPost({ request, env }) {
   let mensaje;
@@ -11,14 +12,12 @@ export async function onRequestPost({ request, env }) {
   }
   const deps = {
     armar: async (perfil, respuestas) => {
-      const r = await armarYGuardar(env, perfil, respuestas);
+      const r = await armarYGuardar(env, perfil, respuestas, { visitante: await visitanteDe(request) });
       return { id: r.id, estado: r.estado, motivo: r.motivo, errores: r.errores, enlace: `${new URL(request.url).origin}/oficina/?id=${r.id}`, costo: r.costo };
     },
     leer: async (id) => {
       const o = await leerOficina(env, id);
-      if (!o) return null;
-      const { respuestas, ...publica } = o;
-      return publica;
+      return o ? vistaPublica(o) : null; // misma vista que /api/oficina/:id
     },
   };
   const respuesta = await atenderMcp(mensaje, deps);

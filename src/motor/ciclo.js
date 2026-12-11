@@ -48,8 +48,17 @@ export async function armarOficina({ perfilId, respuestas, cliente, env = {}, al
     evento({ quien: "nala", fase: "orquesta", texto: "Nala reparte el trabajo" });
     let orden = await llamar({ papel: "orquestador", quien: "nala", prompt: ORQUESTADORA, esquema: ESQUEMA_ORQUESTADORA, entrada: `${contexto}\n\nVuelta 1: reparte todas las salas.` });
 
+    let pendientes = null; // en vueltas 2 y 3: solo las salas que fallaron (sala_id → problemas)
     for (let vuelta = 1; vuelta <= LIMITES.vueltasMaximas; vuelta++) {
-      const encargos = orden.encargos.filter((e) => salas[e.sala_id]);
+      let encargos = orden.encargos.filter((e) => salas[e.sala_id]);
+      if (pendientes) {
+        // "Solo se rehace lo que falló": se descartan encargos de salas que ya pasaron
+        // y, si Nala olvidó una sala que falló, se rehace con el reporte como instrucción.
+        encargos = encargos.filter((e) => pendientes.has(e.sala_id));
+        for (const [sala_id, problemas] of pendientes) {
+          if (!encargos.some((e) => e.sala_id === sala_id)) encargos.push({ sala_id, instruccion: `Corrige: ${problemas.join(" · ")}` });
+        }
+      }
       if (!encargos.length) break;
 
       // 2. Planificador: pasos y criterios de "listo" para lo que se va a (re)hacer.
@@ -95,7 +104,12 @@ export async function armarOficina({ perfilId, respuestas, cliente, env = {}, al
           esquema: ESQUEMA_VERIFICADORA,
           entrada: `${contexto}\n\nPlanes:\n${JSON.stringify(planes, null, 2)}\n\nEntregables:\n${JSON.stringify(resultados, null, 2)}`,
         });
-        reporte = revision.aprobado ? [] : revision.revision.filter((r) => !r.pasa);
+        // Lo que manda es la revisión sala por sala, no el "aprobado" general: si el águila se contradice,
+        // una sala marcada como "no pasa" se rehace aunque diga "aprobado".
+        reporte = (revision.revision ?? []).filter((r) => !r.pasa && salas[r.sala_id]);
+        if (!revision.aprobado && !reporte.length) {
+          evento({ quien: "verificador", fase: "verifica", vuelta, texto: "El águila no aprobó pero no señaló ninguna sala: se toma su revisión sala por sala" });
+        }
       } else {
         evento({ quien: "verificador", fase: "verifica", vuelta, texto: `Reglas de bloqueo: ${reporte.length} sala(s) con datos que el usuario no dio` });
       }
@@ -108,6 +122,8 @@ export async function armarOficina({ perfilId, respuestas, cliente, env = {}, al
       if (vuelta === LIMITES.vueltasMaximas) {
         throw new Emergencia(`Después de ${vuelta} vueltas aún hay salas que no pasan: ${reporte.map((r) => r.sala_id).join(", ")}.`, "ciclo");
       }
+
+      pendientes = new Map(reporte.map((r) => [r.sala_id, r.problemas ?? []]));
 
       // 5. El reporte regresa a Nala, que decide qué se rehace y con qué corrección.
       evento({ quien: "nala", fase: "replanea", vuelta, texto: `Nala revisa el reporte (${reporte.length} sala(s))` });

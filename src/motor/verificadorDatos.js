@@ -8,11 +8,15 @@ const SECRETOS = compilar(REGLAS.secretos);
 const SENSIBLES = compilar(REGLAS.datosSensibles);
 
 const RE_CORREO = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
-const RE_TELEFONO = /(?:\+?\d[\d\s().-]{8,}\d)/g;
+// Teléfono: 8 a 10 dígitos con separadores típicos y lada opcional (+52). No toma fechas (2026-12-11) ni folios largos.
+const RE_TELEFONO = /(?<![\d-])(?:\+?52[\s.-]?)?(?:\(?\d{2,3}\)?[\s.-]?)?\d{3,4}[\s.-]?\d{4}(?![\d-])/g;
+const RE_FECHA = /^\d{4}-\d{2}-\d{2}$|^\d{2}[/-]\d{2}[/-]\d{4}$/;
 const RE_PRECIO = /\$\s?\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s?(?:pesos|mxn|usd|dólares)\b/gi;
 
 const soloDigitos = (s) => s.replace(/\D/g, "");
 const numero = (s) => soloDigitos(s.split(".")[0]);
+// Números completos que escribió el usuario ("1,200" → "1200"), para comparar precios entero contra entero.
+const numerosDe = (texto) => new Set((texto.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => numero(n)));
 
 function textoDe(valor) {
   if (typeof valor === "string") return valor;
@@ -44,6 +48,7 @@ export function verificarDatos(resultados, respuestas) {
   const fuente = textoDe(respuestas);
   const fuenteMin = fuente.toLowerCase();
   const digitosFuente = soloDigitos(fuente);
+  const numerosFuente = numerosDe(fuente);
   const porSala = {};
 
   for (const [salaId, salida] of Object.entries(resultados)) {
@@ -65,12 +70,13 @@ export function verificarDatos(resultados, respuestas) {
       if (!fuenteMin.includes(correo.toLowerCase())) problemas.push(`Correo inventado: ${correo}. Usa [POR CONFIRMAR].`);
     }
     for (const tel of texto.match(RE_TELEFONO) ?? []) {
+      if (RE_FECHA.test(tel.trim())) continue;
       const d = soloDigitos(tel);
       if (d.length >= 8 && !digitosFuente.includes(d.slice(-8))) problemas.push(`Teléfono inventado: ${tel.trim()}. Usa [POR CONFIRMAR].`);
     }
     for (const precio of texto.match(RE_PRECIO) ?? []) {
       const n = numero(precio);
-      if (n && !digitosFuente.includes(n)) problemas.push(`Precio que el usuario no dio: ${precio.trim()}. Usa [POR CONFIRMAR].`);
+      if (n && !numerosFuente.has(n)) problemas.push(`Precio que el usuario no dio: ${precio.trim()}. Usa [POR CONFIRMAR].`);
     }
 
     if (problemas.length) porSala[salaId] = problemas;

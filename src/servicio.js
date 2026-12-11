@@ -3,6 +3,12 @@
 
 import { armarOficina } from "./motor/ciclo.js";
 import { huella } from "./motor/huella.js";
+import { VERSION_EQUIPO, PAPELES } from "./oficina/modelos.js";
+import { revisarCupo, registrarUso } from "./limites.js";
+import { costoMedido, paqueteSugerido } from "./oficina/paquetes.js";
+
+// La huella incluye la versión del equipo (modelos y prompts): si cambian, se arma de nuevo.
+const VERSION = `${VERSION_EQUIPO}|${Object.values(PAPELES).map((p) => p.modelo).join(",")}`;
 
 const SIETE_DIAS = 7 * 24 * 60 * 60;
 
@@ -18,12 +24,19 @@ export async function crearCliente(env) {
  * Arma (o reutiliza) una oficina y la guarda 7 días.
  * @param {object} env  bindings: OFICINAS (KV), ANTHROPIC_API_KEY, ALTO, TOPE_USD
  */
-export async function armarYGuardar(env, perfilId, respuestas, { alEvento, cliente } = {}) {
-  const id = await huella(perfilId, respuestas ?? {});
+export async function armarYGuardar(env, perfilId, respuestas, { alEvento, cliente, visitante } = {}) {
+  const id = await huella(perfilId, { ...(respuestas ?? {}), _version: VERSION });
   const previa = await env.OFICINAS.get(id, "json");
   if (previa?.estado === "lista") {
     alEvento?.({ quien: "nala", fase: "reutiliza", texto: "Esta oficina ya estaba armada: se entrega sin volver a gastar." });
     return { id, ...previa, reutilizada: true };
+  }
+
+  // Topes por visitante al día y mensual: se revisan antes de gastar (una oficina reutilizada no cuenta).
+  const cupo = await revisarCupo(env, visitante, "oficina");
+  if (!cupo.ok) {
+    alEvento?.({ quien: "emergencia", fase: "alto", texto: cupo.motivo, origen: "tope" });
+    return { id, estado: "detenida", motivo: cupo.motivo, origen: "tope" };
   }
 
   const resultado = await armarOficina({
@@ -33,6 +46,7 @@ export async function armarYGuardar(env, perfilId, respuestas, { alEvento, clien
     env,
     alEvento,
   });
+  await registrarUso(env, visitante, "oficina", resultado.costo?.costoUsd ?? 0);
   if (resultado.estado !== "invalida") {
     await env.OFICINAS.put(id, JSON.stringify({ ...resultado, respuestas, creada: new Date().toISOString() }), { expirationTtl: SIETE_DIAS });
   }
@@ -49,8 +63,8 @@ export async function guardarOficina(env, id, oficina) {
   await env.OFICINAS.put(id, JSON.stringify(oficina), { expirationTtl: SIETE_DIAS });
 }
 
-/** Lo que se puede mostrar de una oficina: sin las respuestas crudas. */
+/** Lo que se puede mostrar de una oficina (web y MCP iguales): sin las respuestas crudas, con su costo medido. */
 export function vistaPublica(oficina) {
   const { respuestas, ...publica } = oficina;
-  return { ...publica, negocio: respuestas?.negocio ?? "" };
+  return { ...publica, negocio: respuestas?.negocio ?? "", costoMedido: costoMedido(oficina), paqueteSugerido: paqueteSugerido(oficina) };
 }

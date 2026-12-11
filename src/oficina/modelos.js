@@ -25,4 +25,12 @@ export const CON_RESPALDO = new Set(["claude-opus-5-5", "claude-sonnet-5-5"]);
 export const LIMITES = {
   vueltasMaximas: 3,
   topeUsdPorOficina: 1.0,
+  // Topes del servicio (PLAN §8.8). Se pueden cambiar con variables: OFICINAS_POR_VISITANTE,
+  // MENSAJES_POR_VISITANTE y TOPE_MENSUAL_USD. Los valores finales los decide Arely [POR CONFIRMAR].
+  oficinasPorVisitanteAlDia: 5,
+  mensajesConIaPorVisitanteAlDia: 30,
+  topeUsdMensual: 20,
 };
+
+// Versión del "equipo": si cambian modelos o prompts, cambia la huella y no se reutilizan oficinas viejas.
+export const VERSION_EQUIPO = "2026-12-11.2";
