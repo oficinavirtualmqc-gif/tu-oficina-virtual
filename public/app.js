@@ -201,7 +201,7 @@ function procesarFin(f) {
       ? "Esta oficina ya estaba armada con las mismas respuestas: no se volvió a gastar."
       : "Cada sala ya trabajó. Nada se envió ni se publicó en tu nombre: todo es borrador para que lo apruebes.";
     const usd = f.costo?.costoUsd;
-    costo.textContent = typeof usd === "number" ? `Costo en IA de tu oficina: ${usd.toFixed(2)} USD` : "";
+    costo.textContent = typeof usd === "number" ? `Costo en IA de tu oficina: $${usd.toFixed(2)} USD` : "";
     if (f.id) {
       const a = document.createElement("a");
       a.href = `oficina/?id=${encodeURIComponent(f.id)}`;

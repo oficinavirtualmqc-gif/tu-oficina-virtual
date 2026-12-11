@@ -5,12 +5,16 @@
   "type": "module",
   "description": "Deskathon 2026: un equipo de agentes que le arma su oficina virtual a cualquier negocio pequeño.",
   "scripts": {
-    "test": "node --test tests/"
+    "test": "node --test tests/",
+    "dev": "node scripts/dev.mjs"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "*"
+    "@anthropic-ai/sdk": "^1.20.0"
   },
   "engines": {
     "node": ">=22"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
   }
 }

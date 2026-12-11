@@ -21,6 +21,10 @@ function textoDe(valor) {
   return "";
 }
 
+// En piezas SVG/HTML (búho) los números de las etiquetas (1080, coordenadas) no son teléfonos ni precios:
+// para buscar datos inventados solo cuenta el texto visible. Los secretos se buscan en todo el contenido.
+const textoVisible = (s) => (/<svg[\s>]|<\/?[a-z][^>]*>/i.test(s) ? s.replace(/<[^>]*>/g, " ") : s);
+
 /** Revisa lo que escribió el usuario ANTES de mandarlo a la IA (privacidad). */
 export function revisarEntrada(respuestas) {
   const texto = textoDe(respuestas);
@@ -43,11 +47,12 @@ export function verificarDatos(resultados, respuestas) {
   const porSala = {};
 
   for (const [salaId, salida] of Object.entries(resultados)) {
-    const texto = textoDe(salida?.entregables ?? salida);
+    const crudo = textoDe(salida?.entregables ?? salida);
+    const texto = textoVisible(crudo);
     const problemas = [];
 
     for (const r of [...SECRETOS, ...SENSIBLES]) {
-      if (r.re.test(texto)) {
+      if (r.re.test(crudo)) {
         return { emergencia: { regla: r.id, sala: salaId, motivo: `La sala ${salaId} produjo algo que rompe la regla "${r.id}".` }, porSala };
       }
     }

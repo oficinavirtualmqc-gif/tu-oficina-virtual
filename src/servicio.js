@@ -7,6 +7,9 @@ import { huella } from "./motor/huella.js";
 const SIETE_DIAS = 7 * 24 * 60 * 60;
 
 export async function crearCliente(env) {
+  // Solo en el servidor local de pruebas (scripts/dev.mjs): un cliente simulado, sin red ni costo.
+  // En Cloudflare las variables son texto, así que esto nunca se activa en producción.
+  if (env.CLIENTE_SIMULADO && typeof env.CLIENTE_SIMULADO === "object") return env.CLIENTE_SIMULADO;
   const { default: Anthropic } = await import("@anthropic-ai/sdk");
   return new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
 }

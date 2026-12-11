@@ -12,7 +12,7 @@ export async function onRequestPost({ request, env }) {
   const deps = {
     armar: async (perfil, respuestas) => {
       const r = await armarYGuardar(env, perfil, respuestas);
-      return { id: r.id, estado: r.estado, motivo: r.motivo, errores: r.errores, enlace: `${new URL(request.url).origin}/oficina/${r.id}`, costo: r.costo };
+      return { id: r.id, estado: r.estado, motivo: r.motivo, errores: r.errores, enlace: `${new URL(request.url).origin}/oficina/?id=${r.id}`, costo: r.costo };
     },
     leer: async (id) => {
       const o = await leerOficina(env, id);

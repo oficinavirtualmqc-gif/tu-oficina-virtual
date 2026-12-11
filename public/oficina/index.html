@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi oficina · Tu Oficina Virtual</title>
+  <link rel="stylesheet" href="../estilo.css" />
+  <link rel="stylesheet" href="oficina.css" />
+</head>
+<body>
+  <header class="cabecera">
+    <h1 id="titulo">Tu oficina</h1>
+    <p id="subtitulo">Cargando…</p>
+  </header>
+
+  <main>
+    <p class="aviso">Todo es borrador: nada se envió ni se publicó en tu nombre. Revisa, ajusta y aprueba. Lo marcado <strong>[POR CONFIRMAR]</strong> son datos que no nos diste.</p>
+
+    <section id="resumen" class="resumen" hidden>
+      <div><strong id="r-salas">0</strong><span>salas</span></div>
+      <div><strong id="r-vueltas">0</strong><span>vueltas de revisión</span></div>
+      <div><strong id="r-costo">$0.00</strong><span>costo en IA (USD)</span></div>
+    </section>
+
+    <div class="acciones">
+      <button type="button" id="kit" hidden>Descargar mi kit</button>
+      <a href="../" class="boton-sec">Armar otra oficina</a>
+    </div>
+
+    <section id="salas" class="salas" aria-live="polite"></section>
+
+    <details id="bitacora-caja" hidden>
+      <summary>Cómo trabajó tu equipo (bitácora)</summary>
+      <ol id="bitacora" class="bitacora"></ol>
+    </details>
+
+    <p id="error" class="error" hidden></p>
+  </main>
+
+  <script type="module" src="oficina.js"></script>
+</body>
+</html>

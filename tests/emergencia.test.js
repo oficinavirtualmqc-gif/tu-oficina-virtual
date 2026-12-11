@@ -60,3 +60,10 @@ test("la respuesta trae el costo y la bitácora para mostrarlos", async () => {
   assert.ok(r.costo.tokensDeCache > 0);
   assert.ok(r.bitacora.some((e) => e.quien === "verificador" && e.fase === "aprueba"));
 });
+
+test("una pieza SVG no se marca como teléfono ni precio por sus medidas", () => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080"><text x="540" y="450">Dulces Doña Mary</text></svg>';
+  assert.deepEqual(verificarDatos({ diseno: { entregables: [{ contenido: svg }] } }, RESPUESTAS).porSala, {});
+  const conTel = '<svg><text>Llama al 55 9999 0000</text></svg>';
+  assert.ok(verificarDatos({ diseno: { entregables: [{ contenido: conTel }] } }, RESPUESTAS).porSala.diseno, "el texto visible sí se revisa");
+});

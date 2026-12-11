@@ -47,7 +47,7 @@ $("#f").addEventListener("submit", async (ev) => {
         const datos = JSON.parse(b.match(/^data: (.*)$/m)?.[1] ?? "{}");
         if (tipo === "paso") anotar(datos.texto, datos.fase === "alto" ? "alto" : "");
         if (tipo === "fin") {
-          if (datos.estado === "lista") anotar(`Tu oficina está lista (${API}/oficina/${datos.id}). Costo en IA: $${datos.costo?.costoUsd ?? 0} USD.`);
+          if (datos.estado === "lista") anotar(`Tu oficina está lista (${API}/oficina/?id=${datos.id}). Costo en IA: $${datos.costo?.costoUsd ?? 0} USD.`);
           else anotar(`Se detuvo: ${datos.motivo ?? (datos.errores ?? []).join(" ")}`, "alto");
         }
       }
