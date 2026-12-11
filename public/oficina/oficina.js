@@ -125,6 +125,9 @@ async function cargar() {
     b.onclick = () => bajar(kit(o), "mi-oficina.md");
   }
 
+  $("#menu").hidden = false;
+  window.dispatchEvent(new CustomEvent("oficina-cargada", { detail: { id, oficina: o } }));
+
   const lista = $("#bitacora");
   for (const e of o.bitacora ?? []) lista.append(el("li", { textContent: e.texto }));
   $("#bitacora-caja").hidden = !(o.bitacora ?? []).length;

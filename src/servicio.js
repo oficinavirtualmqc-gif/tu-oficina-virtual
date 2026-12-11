@@ -43,3 +43,14 @@ export async function leerOficina(env, id) {
   if (!/^[0-9a-f]{24}$/.test(id)) return null;
   return env.OFICINAS.get(id, "json");
 }
+
+/** Vuelve a guardar una oficina después de un flujo (catálogo, chat). Conserva los 7 días desde ahora. */
+export async function guardarOficina(env, id, oficina) {
+  await env.OFICINAS.put(id, JSON.stringify(oficina), { expirationTtl: SIETE_DIAS });
+}
+
+/** Lo que se puede mostrar de una oficina: sin las respuestas crudas. */
+export function vistaPublica(oficina) {
+  const { respuestas, ...publica } = oficina;
+  return { ...publica, negocio: respuestas?.negocio ?? "" };
+}

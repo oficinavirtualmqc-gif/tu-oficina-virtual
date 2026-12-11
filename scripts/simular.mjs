@@ -157,6 +157,60 @@ for (const id of ids) {
   revisar("MCP", "ver_oficina la encuentra", !visto?.result?.isError);
 }
 
+// ---------- 6. Flujos después de armar: catálogo final, video para redes, foto a Mercado Libre, costos ----------
+{
+  const { onRequestPost: catalogo } = await import("../functions/api/oficina/[id]/catalogo.js");
+  const { onRequestPost: chat } = await import("../functions/api/oficina/[id]/chat.js");
+  const { onRequestGet: verCatalogo } = await import("../functions/api/catalogo/[id].js");
+  const { onRequestGet: verPaquetes } = await import("../functions/api/paquetes.js");
+  const pedir = async (fn, id, cuerpo) => {
+    const res = await fn({ request: new Request("http://local/x", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(cuerpo) }), params: { id }, env });
+    return { status: res.status, datos: await res.json() };
+  };
+  const env = crearEnv();
+  const conPrecioFaltante = { ...RESPUESTAS, oferta: "Cajeta artesanal $120, obleas, jamoncillo" };
+  const { fin } = await armarPorApi(env, "micro", conPrecioFaltante);
+  const id = fin.id;
+
+  const prep = await pedir(catalogo, id, { accion: "preparar" });
+  const prods = prep.datos.catalogo?.productos ?? [];
+  revisar("Flujos", "Catálogo: la Conejita lo ordena en productos", prods.length === 3);
+  revisar("Flujos", "Catálogo: solo trae el precio que dio el usuario", prods[0]?.precio === 120 && prods[1]?.precio === null);
+  const sinPrecio = await pedir(catalogo, id, { accion: "aprobar" });
+  revisar("Flujos", "Catálogo: no se publica si falta un precio", sinPrecio.status === 422, sinPrecio.datos.error);
+  revisar("Flujos", "Catálogo: sin aprobar no es público", (await verCatalogo({ params: { id }, env })).status === 404);
+  const ok = await pedir(catalogo, id, { accion: "aprobar", productos: [{ precio: 120 }, { precio: 45 }, { precio: 60 }] });
+  const publico = await (await verCatalogo({ params: { id }, env })).json();
+  revisar("Flujos", "Catálogo: aprobado con precios → página pública", ok.status === 200 && publico.productos?.length === 3 && publico.productos[2].precio === 60);
+
+  const v1 = await pedir(chat, id, { mensaje: "Hazme un video de mi cajeta" });
+  const tv = v1.datos.respuestas?.[0]?.tarjeta;
+  revisar("Flujos", "Video: guion con escenas, locución y voz (ElevenLabs)", tv?.tipo === "video" && tv.escenas?.length >= 3 && tv.voz?.servicio === "ElevenLabs");
+  const v2 = await pedir(chat, id, { mensaje: "sí, publícalo" });
+  revisar("Flujos", "Video: con un «sí» se programa en redes (demostración)", v2.datos.respuestas?.[0]?.tarjeta?.tipo === "publicado");
+
+  const foto = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==";
+  const m1 = await pedir(chat, id, { mensaje: "Cajeta en frasco", imagen: foto });
+  const tf = m1.datos.respuestas?.[0]?.tarjeta;
+  revisar("Flujos", "Telegram → ML: el Mapache recibe la foto y arma la ficha", tf?.tipo === "ficha_ml" && env.CLIENTE_SIMULADO.peticiones.at(-1).messages[0].content[0].type === "image");
+  revisar("Flujos", "Telegram → ML: no inventa el precio, lo pide", tf?.precio === null);
+  const m2 = await pedir(chat, id, { mensaje: "sí" });
+  revisar("Flujos", "Telegram → ML: sin precio no publica", !m2.datos.respuestas?.[0]?.tarjeta);
+  await pedir(chat, id, { mensaje: "350" });
+  const m3 = await pedir(chat, id, { mensaje: "sí" });
+  revisar("Flujos", "Telegram → ML: con precio y «sí» se publica (demostración)", m3.datos.respuestas?.[0]?.tarjeta?.id?.startsWith("MLM-SIM-"));
+  const guardada = await env.OFICINAS.get(id);
+  revisar("Flujos", "La foto no se guarda en ningún lado", !guardada.includes("iVBORw0KGgo"));
+
+  const { oficina } = await leerPorApi(env, id);
+  const cm = oficina.costoMedido;
+  revisar("Costos", "Se mide el costo de armar y de cada flujo", cm?.armado > 0 && ["catálogo", "video para redes", "foto a Mercado Libre"].every((f) => cm.flujos?.[f] > 0), JSON.stringify(cm?.flujos));
+  revisar("Costos", "Se sugiere el paquete según lo que usa", oficina.paqueteSugerido === "completo");
+  const paq = await (await verPaquetes()).json();
+  revisar("Costos", "3 paquetes estándar con precio [POR CONFIRMAR]", paq.paquetes?.length === 3 && paq.paquetes.every((p) => p.precio === "[POR CONFIRMAR]"));
+  revisar("Pantallas", "Existen las páginas de catálogo público y paquetes", (await existe("public/catalogo/index.html")) && (await existe("public/paquetes/index.html")));
+}
+
 // ---------- Reporte ----------
 const fallas = resultados.filter((r) => !r.ok);
 const grupos = [...new Set(resultados.map((r) => r.grupo))];

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paquetes · Tu Oficina Virtual</title>
+  <link rel="stylesheet" href="../estilo.css" />
+  <link rel="stylesheet" href="../oficina/oficina.css" />
+  <style>
+    .paquetes { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .paquete h2 { margin: 0; color: var(--acento); }
+    .paquete ul { padding-left: 1.1rem; }
+    .paquete dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem .6rem; font-size: .92rem; }
+    .paquete dt { color: var(--suave); }
+    .paquete dd { margin: 0; }
+  </style>
+</head>
+<body>
+  <header class="cabecera">
+    <h1>Paquetes</h1>
+    <p>Los mismos paquetes para todos los giros. Cambia qué tanto hace tu equipo por ti.</p>
+  </header>
+  <main>
+    <section id="paquetes" class="paquetes"></section>
+    <section class="flujo">
+      <h2>Cómo se calcula el costo</h2>
+      <ul id="reglas"></ul>
+      <p class="ayuda">El costo de IA de cada oficina y de cada flujo se ve en "Costos y paquete", dentro de tu oficina.</p>
+    </section>
+    <p><a href="../" class="boton-sec">Armar mi oficina</a></p>
+  </main>
+  <script type="module">
+    const $ = (s) => document.querySelector(s);
+    const el = (t, p = {}, ...h) => { const n = Object.assign(document.createElement(t), p); n.append(...h); return n; };
+    const { paquetes, reglas } = await (await fetch("../api/paquetes")).json();
+    for (const p of paquetes) {
+      const ul = el("ul");
+      p.incluye.forEach((i) => ul.append(el("li", { textContent: i })));
+      const dl = el("dl", {}, el("dt", { textContent: "Instalación" }), el("dd", { textContent: p.instalacion }), el("dt", { textContent: "Soporte" }), el("dd", { textContent: p.soporte }), el("dt", { textContent: "Precio" }), el("dd", { textContent: p.precio }));
+      $("#paquetes").append(el("article", { className: "flujo paquete" }, el("h2", { textContent: p.nombre }), el("p", { className: "ayuda", textContent: p.para }), ul, dl));
+    }
+    reglas.forEach((r) => $("#reglas").append(el("li", { textContent: r })));
+  </script>
+</body>
+</html>

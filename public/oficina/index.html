@@ -27,7 +27,56 @@
       <a href="../" class="boton-sec">Armar otra oficina</a>
     </div>
 
+    <nav id="menu" class="menu" hidden>
+      <a href="#salas">Mi oficina</a>
+      <a href="#seccion-catalogo" id="menu-catalogo" hidden>Catálogo final</a>
+      <a href="#seccion-chat">Chat con mi equipo</a>
+      <a href="#seccion-costos">Costos y paquete</a>
+    </nav>
+
     <section id="salas" class="salas" aria-live="polite"></section>
+
+    <section id="seccion-catalogo" class="flujo" hidden>
+      <h2>Catálogo final</h2>
+      <p class="ayuda">La Conejita ordena tu catálogo. Tú pones o corriges los precios y eliges qué productos entran. <strong>No se publica hasta que todos tengan precio y lo apruebes.</strong></p>
+      <button type="button" id="cat-preparar">Preparar mi catálogo</button>
+      <div id="cat-editor" hidden>
+        <div class="tabla-scroll"><table class="tabla-precios">
+          <thead><tr><th>Incluir</th><th>Producto</th><th>Precio (MXN)</th></tr></thead>
+          <tbody id="cat-filas"></tbody>
+        </table></div>
+        <p id="cat-faltan" class="pendientes"></p>
+        <h3>Así se verá</h3>
+        <div id="cat-vista" class="catalogo-vista"></div>
+        <div class="acciones">
+          <button type="button" id="cat-guardar" class="boton-sec">Guardar precios</button>
+          <button type="button" id="cat-aprobar" disabled>Aprobar y publicar</button>
+        </div>
+      </div>
+      <p id="cat-publicado" class="ok" hidden></p>
+      <p id="cat-error" class="error" hidden></p>
+    </section>
+
+    <section id="seccion-chat" class="flujo">
+      <h2>Chat con mi equipo <small>(como en Telegram)</small></h2>
+      <p class="aviso demo">Modo demostración: Telegram, ElevenLabs, Mercado Libre y las redes están simulados. Todo el recorrido es real, pero <strong>no se publica nada de verdad</strong>.</p>
+      <p class="ayuda">Prueba: «Hazme un video de mi producto estrella» o manda la 📷 foto de un producto para Mercado Libre. Nada se publica sin que respondas «sí».</p>
+      <ol id="chat-mensajes" class="chat" aria-live="polite"></ol>
+      <form id="chat-form" class="chat-form">
+        <label class="boton-sec foto-btn" title="Mandar foto">📷<input type="file" id="chat-foto" accept="image/jpeg,image/png,image/webp" hidden /></label>
+        <input id="chat-texto" maxlength="600" placeholder="Escribe a tu equipo…" autocomplete="off" />
+        <button type="submit" id="chat-enviar">Enviar</button>
+      </form>
+      <p id="chat-foto-nombre" class="pendientes" hidden></p>
+    </section>
+
+    <section id="seccion-costos" class="flujo">
+      <h2>Costos y paquete</h2>
+      <p class="ayuda">El costo de IA no se calcula a ojo: se mide en cada oficina y en cada flujo. Las herramientas las paga el cliente con sus propias cuentas.</p>
+      <table class="tabla-precios"><tbody id="costos-filas"></tbody></table>
+      <p id="costos-paquete"></p>
+      <a href="../paquetes/" class="boton-sec">Ver los paquetes</a>
+    </section>
 
     <details id="bitacora-caja" hidden>
       <summary>Cómo trabajó tu equipo (bitácora)</summary>
@@ -37,6 +86,7 @@
     <p id="error" class="error" hidden></p>
   </main>
 
+  <script type="module" src="flujos.js"></script>
   <script type="module" src="oficina.js"></script>
 </body>
 </html>

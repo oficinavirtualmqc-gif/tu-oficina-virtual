@@ -65,3 +65,41 @@
   .resumen { grid-template-columns: 1fr 1fr 1fr; gap: .4rem; }
   .resumen strong { font-size: 1.1rem; }
 }
+
+/* ---- Flujos: menú, catálogo final, chat y costos ---- */
+.menu { display: flex; gap: .5rem; flex-wrap: wrap; margin: 1rem 0; position: sticky; top: 0; background: var(--fondo); padding: .5rem 0; z-index: 2; }
+.menu[hidden] { display: none; }
+.menu a { padding: .4rem .8rem; border: 1px solid var(--borde); border-radius: 999px; color: var(--texto); text-decoration: none; background: var(--tarjeta); font-size: .9rem; }
+.flujo { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 1rem; margin-top: 1.25rem; }
+.flujo[hidden] { display: none; }
+.flujo h2 { margin-top: 0; }
+.flujo h2 small { font-weight: normal; color: var(--suave); font-size: .85rem; }
+.aviso.demo { background: #fff8e6; border-color: #f2d48a; }
+.ok { color: #1b7a3a; font-weight: 600; }
+.tabla-scroll { overflow-x: auto; }
+.tabla-precios { width: 100%; border-collapse: collapse; margin: .5rem 0; }
+.tabla-precios th, .tabla-precios td { border-bottom: 1px solid var(--borde); padding: .45rem; text-align: left; vertical-align: top; }
+.tabla-precios input[type=number] { width: 7.5rem; padding: .4rem; border: 1px solid var(--borde); border-radius: 8px; font: inherit; }
+.tabla-precios .total td { font-weight: 700; }
+.catalogo-vista { border: 1px dashed var(--borde); border-radius: 12px; padding: .75rem 1rem; background: var(--fondo); }
+.catalogo-vista h4 { margin: 0 0 .5rem; color: var(--acento); }
+.producto { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--borde); padding: .5rem 0; }
+.producto p { margin: .1rem 0 0; color: var(--suave); font-size: .9rem; }
+.precio { font-weight: 700; white-space: nowrap; }
+.precio.falta { color: #b00020; font-weight: 600; font-size: .85rem; }
+.chat { list-style: none; padding: 0; margin: .75rem 0; display: grid; gap: .6rem; max-height: 480px; overflow-y: auto; }
+.chat > li { display: flex; gap: .5rem; align-items: flex-end; }
+.chat > li.yo { justify-content: flex-end; }
+.chat > li > img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.burbuja { max-width: 85%; background: var(--fondo); border: 1px solid var(--borde); border-radius: 14px; padding: .5rem .75rem; }
+.yo .burbuja { background: #fde7f0; border-color: #f5c6da; }
+.burbuja small { color: var(--suave); }
+.burbuja p { margin: .2rem 0; white-space: pre-wrap; }
+.escribiendo { color: var(--suave); font-style: italic; }
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px; padding: .6rem .75rem; margin-top: .4rem; }
+.tarjeta.publicado { border-color: #9ad3ac; background: #eefaf1; }
+.tarjeta pre { white-space: pre-wrap; font-family: inherit; margin: .3rem 0; }
+.escenas { padding-left: 1.2rem; margin: .4rem 0; }
+.chat-form { display: flex; gap: .4rem; align-items: center; }
+.chat-form input#chat-texto { flex: 1; min-width: 0; padding: .65rem .75rem; border: 1px solid var(--borde); border-radius: 10px; font: inherit; }
+.foto-btn { cursor: pointer; padding: .55rem .7rem; }

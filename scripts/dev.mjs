@@ -13,6 +13,10 @@ import { fileURLToPath } from "node:url";
 import { onRequestPost as armar } from "../functions/api/armar.js";
 import { onRequestGet as verOficina } from "../functions/api/oficina/[id].js";
 import { onRequestPost as mcp } from "../functions/mcp.js";
+import { onRequestPost as catalogo } from "../functions/api/oficina/[id]/catalogo.js";
+import { onRequestPost as chat } from "../functions/api/oficina/[id]/chat.js";
+import { onRequestGet as verCatalogo } from "../functions/api/catalogo/[id].js";
+import { onRequestGet as verPaquetes } from "../functions/api/paquetes.js";
 import { crearSimuladorDemo } from "./simulador-demo.js";
 
 const PUERTO = Number(process.env.PORT ?? 8788);
@@ -64,6 +68,11 @@ createServer(async (req, res) => {
     if (url.pathname === "/api/armar" && req.method === "POST") return enviar(res, await armar({ request: await aRequest(req), env }));
     const m = url.pathname.match(/^\/api\/oficina\/([^/]+)$/);
     if (m) return enviar(res, await verOficina({ params: { id: m[1] }, env }));
+    const f = url.pathname.match(/^\/api\/oficina\/([^/]+)\/(catalogo|chat)$/);
+    if (f && req.method === "POST") return enviar(res, await (f[2] === "catalogo" ? catalogo : chat)({ request: await aRequest(req), params: { id: f[1] }, env }));
+    const c = url.pathname.match(/^\/api\/catalogo\/([^/]+)$/);
+    if (c) return enviar(res, await verCatalogo({ params: { id: c[1] }, env }));
+    if (url.pathname === "/api/paquetes") return enviar(res, await verPaquetes());
     if (url.pathname === "/mcp" && req.method === "POST") return enviar(res, await mcp({ request: await aRequest(req), env }));
 
     let ruta = normalize(join(PUBLICO, decodeURIComponent(url.pathname)));

@@ -33,3 +33,27 @@ export const ESQUEMA_VERIFICADORA = obj({
   aprobado: { type: "boolean" },
   revision: { type: "array", items: obj({ sala_id: texto, pasa: { type: "boolean" }, problemas: listaTexto }) },
 });
+
+// ---- Flujos después de armar la oficina (catálogo final, video para redes, foto a Mercado Libre) ----
+
+export const ESQUEMA_CATALOGO = obj({
+  emergencia,
+  productos: { type: "array", items: obj({ nombre: texto, descripcion: texto, precio: texto }) },
+});
+
+export const ESQUEMA_VIDEO = obj({
+  emergencia,
+  escenas: { type: "array", items: obj({ texto_en_pantalla: texto, imagen_sugerida: texto }) },
+  locucion: texto,
+  texto_post: texto,
+  hashtags: listaTexto,
+});
+
+export const ESQUEMA_FICHA_ML = obj({
+  emergencia,
+  es_producto: { type: "boolean" },
+  titulo: texto,
+  descripcion: texto,
+  caracteristicas: listaTexto,
+  categoria_sugerida: texto,
+});

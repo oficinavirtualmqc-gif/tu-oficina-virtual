@@ -7,7 +7,8 @@ import { crearSimulador } from "../tests/simulador.js";
 const ESPERA_MS = Number(process.env.ESPERA_MS ?? 700); // pausa por llamada, para ver a los personajes trabajar en vivo (0 en el simulador)
 
 function leerRespuestas(peticion) {
-  const texto = peticion.messages[0].content;
+  const c = peticion.messages[0].content;
+  const texto = Array.isArray(c) ? c.filter((b) => b.type === "text").map((b) => b.text).join("\n") : c;
   const m = texto.match(/<respuestas_del_usuario>([\s\S]*?)<\/respuestas_del_usuario>/);
   try {
     return m ? JSON.parse(m[1]) : {};
@@ -60,12 +61,55 @@ function porSala(nombreSala, r) {
   return [{ titulo: nombreSala, contenido: `Borrador de ${nombreSala} para ${n} [POR CONFIRMAR]` }];
 }
 
+// Respuestas de los flujos de después (catálogo final, video para redes, foto a Mercado Libre).
+function flujo(papel, r, entrada) {
+  const n = r.negocio || "tu negocio";
+  if (papel.startsWith("Eres la Conejita, del catálogo")) {
+    const productos = (r.oferta || "").split(/,|\n|;| y /).map((t) => t.trim()).filter(Boolean).map((t) => {
+      const m = t.match(/\$\s?(\d+(?:\.\d+)?)/);
+      return { nombre: t.replace(/\$\s?\d+(?:\.\d+)?/, "").trim() || t, descripcion: `${t.replace(/\$\s?\d+(?:\.\d+)?/, "").trim()} de ${n}.`, precio: m ? m[1] : "" };
+    });
+    return { emergencia: vacio, productos };
+  }
+  if (papel.startsWith("Eres la Zorrita, de redes. La persona te pide un video")) {
+    const cambio = /Cambio que pide: (.+)/.exec(entrada)?.[1];
+    return {
+      emergencia: vacio,
+      escenas: [
+        { texto_en_pantalla: `Así se hace en ${n}`, imagen_sugerida: "Tus manos trabajando, de cerca" },
+        { texto_en_pantalla: (r.oferta || "Lo que hacemos").split(",")[0].replace(/\$\s?\d+/, "").trim(), imagen_sugerida: "El producto terminado, con luz natural" },
+        { texto_en_pantalla: "Escríbenos hoy", imagen_sugerida: "Tú sonriendo a la cámara" },
+      ],
+      locucion: `En ${n} hacemos ${(r.oferta || "lo que nos gusta").replace(/\$\s?\d+/g, "").replace(/\s+,/g, ",")} con cariño para ${r.clientes || "ti"}. Escríbenos y te contamos más.${cambio ? " " + cambio : ""}`,
+      texto_post: `Detrás de cada pedido de ${n} hay manos y cariño. ¿Ya nos conoces? Escríbenos.`,
+      hashtags: ["#hechoamano", "#emprendedoras", `#${n.replace(/\W/g, "")}`],
+    };
+  }
+  if (papel.startsWith("Eres el Mapache, de ventas en línea")) {
+    const dice = /Mensaje de la persona: (.+)/.exec(entrada)?.[1]?.replace("(solo la foto)", "").replace(/\$?\s*\d+.*/, "").trim();
+    return {
+      emergencia: vacio,
+      es_producto: true,
+      titulo: (dice || `Producto artesanal ${n}`).slice(0, 60),
+      descripcion: `${dice || "Producto artesanal"} de ${n}. Hecho a mano.\n(Modo demostración: con la IA real, el Mapache describe lo que se ve en la foto.)`,
+      caracteristicas: ["Hecho a mano", `Marca: ${n}`, "Medidas: [POR CONFIRMAR]", "Material: [POR CONFIRMAR]"],
+      categoria_sugerida: "Artesanías",
+    };
+  }
+  return null;
+}
+
 export function crearSimuladorDemo() {
   const base = crearSimulador({
     salaResponde: (sala, peticiones) => ({ emergencia: vacio, entregables: porSala(sala, leerRespuestas(peticiones.at(-1))), pendientes: [] }),
   });
   const conEspera = (fn) => async (p) => {
     await new Promise((r) => setTimeout(r, ESPERA_MS));
+    const datos = flujo(p.system[1].text, leerRespuestas(p), Array.isArray(p.messages[0].content) ? p.messages[0].content.at(-1).text : p.messages[0].content);
+    if (datos) {
+      base.peticiones.push(p);
+      return { model: p.model, stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(datos) }], usage: { input_tokens: 300, output_tokens: 250, cache_creation_input_tokens: 0, cache_read_input_tokens: 900 } };
+    }
     return fn(p);
   };
   return {

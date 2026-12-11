@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Catálogo</title>
+  <link rel="stylesheet" href="../estilo.css" />
+  <link rel="stylesheet" href="../oficina/oficina.css" />
+</head>
+<body>
+  <header class="cabecera">
+    <h1 id="negocio">Catálogo</h1>
+    <p id="ciudad"></p>
+  </header>
+  <main>
+    <section id="lista" class="catalogo-vista"></section>
+    <p id="contacto" class="aviso" hidden></p>
+    <p id="error" class="error" hidden></p>
+    <p class="pendientes">Catálogo aprobado por el negocio · Hecho con Tu Oficina Virtual</p>
+  </main>
+  <script type="module">
+    const $ = (s) => document.querySelector(s);
+    const el = (t, p = {}, ...h) => { const n = Object.assign(document.createElement(t), p); n.append(...h); return n; };
+    const id = new URLSearchParams(location.search).get("id") ?? "";
+    const r = /^[0-9a-f]{24}$/.test(id) ? await fetch(`../api/catalogo/${id}`) : null;
+    if (!r?.ok) {
+      $("#error").textContent = "Este catálogo no existe o todavía no se aprueba.";
+      $("#error").hidden = false;
+    } else {
+      const c = await r.json();
+      document.title = `Catálogo · ${c.negocio}`;
+      $("#negocio").textContent = c.negocio;
+      $("#ciudad").textContent = c.ciudad;
+      for (const p of c.productos) {
+        $("#lista").append(el("div", { className: "producto" }, el("div", {}, el("strong", { textContent: p.nombre }), el("p", { textContent: p.descripcion })), el("span", { className: "precio", textContent: `$${Number(p.precio).toLocaleString("es-MX")}` })));
+      }
+      if (c.contacto) { $("#contacto").textContent = `Pedidos: ${c.contacto}`; $("#contacto").hidden = false; }
+    }
+  </script>
+</body>
+</html>

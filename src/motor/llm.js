@@ -36,8 +36,9 @@ export function costoUsd(modelo, uso = {}) {
  * @param {object} o.medidor      acumula tokens y costo de la oficina
  * @param {object} [o.env]        variables del servidor (ALTO)
  * @param {string} [o.quien]      nombre para el registro
+ * @param {{media_type: string, data: string}} [o.imagen]  foto en base64 (Claude la "ve"); no se guarda
  */
-export async function llamarAgente({ cliente, papel, prompt, entrada, esquema, medidor, env = {}, quien = papel }) {
+export async function llamarAgente({ cliente, papel, prompt, entrada, esquema, medidor, env = {}, quien = papel, imagen }) {
   if (env.ALTO) throw new Emergencia("El operador apretó el botón de emergencia (ALTO). No se llama a la IA.", "operador");
 
   const { modelo, esfuerzo, maxTokens } = PAPELES[papel];
@@ -49,7 +50,14 @@ export async function llamarAgente({ cliente, papel, prompt, entrada, esquema, m
       { type: "text", text: COMUN, cache_control: { type: "ephemeral" } },
       { type: "text", text: prompt, cache_control: { type: "ephemeral" } },
     ],
-    messages: [{ role: "user", content: entrada }],
+    messages: [
+      {
+        role: "user",
+        content: imagen
+          ? [{ type: "image", source: { type: "base64", media_type: imagen.media_type, data: imagen.data } }, { type: "text", text: entrada }]
+          : entrada,
+      },
+    ],
     output_config: { effort: esfuerzo, format: { type: "json_schema", schema: esquema } },
   };
 
