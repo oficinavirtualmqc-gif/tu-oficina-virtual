@@ -4,7 +4,7 @@ Cada tarea tiene su carpeta. Dos agentes no tocan la misma carpeta al mismo tiem
 
 | # | Tarea | Carpeta | Quién | Por qué ahí |
 |---|---|---|---|---|
-| 1 | Interfaz web: elegir perfil, 6 preguntas, ver a los personajes trabajar en vivo (lee los eventos `paso` y `fin` de `POST /api/armar`) | `public/` (excepto `public/oficina/`) | Claude (esta sesión) o Codex | Trabajo de código largo |
+| 1 | Interfaz web: elegir perfil, 6 preguntas, ver a los personajes trabajar en vivo (lee los eventos `paso` y `fin` de `POST /api/armar`) | `public/` (excepto `public/oficina/`) | Dex (Claude Code) | Trabajo de código largo |
 | 2 | Página de la oficina entregada: salas con sus personajes, entregables, costo en IA, kit descargable y descarga en PNG del diseño del búho | `public/oficina/` | Codex u otra | Independiente de la 1 |
 | 3 | Imágenes: el águila verificadora (`verificador.png`) y, si hace falta, ilustraciones para el video. Solo personajes y escenas, **sin datos de clientes**. Costo con OK de Arely | `public/personajes/` | IA con generación de imágenes en Deska | Claude no genera imágenes |
 | 4 | "Ojos": script que abre la oficina entregada, toma capturas en celular y computadora y las guarda | `scripts/ojos/` y `docs/capturas/` | Cualquiera | No toca el producto |

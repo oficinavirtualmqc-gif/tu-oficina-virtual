@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tu Oficina Virtual</title>
+  <link rel="stylesheet" href="estilo.css" />
+</head>
+<body>
+  <header class="cabecera">
+    <h1>Tu Oficina Virtual</h1>
+    <p>Elige tu tipo de negocio, contesta 6 preguntas y un equipo de agentes te arma tu oficina.</p>
+  </header>
+
+  <main>
+    <!-- Paso 1: perfil -->
+    <section id="paso-perfil" class="paso activo">
+      <h2>1. ¿Qué tipo de negocio tienes?</h2>
+      <div id="perfiles" class="rejilla"></div>
+    </section>
+
+    <!-- Paso 2: preguntas (ajolote) -->
+    <section id="paso-preguntas" class="paso" hidden>
+      <h2>2. Cuéntanos de tu negocio</h2>
+      <p class="ayuda">Las respuestas son tuyas: si no das un dato, no lo inventamos (aparece como [POR CONFIRMAR]).</p>
+      <form id="formulario" novalidate></form>
+      <div class="acciones">
+        <button type="button" id="volver">Volver</button>
+        <button type="submit" form="formulario" id="armar">Armar mi oficina</button>
+      </div>
+      <p id="error-formulario" class="error" hidden></p>
+    </section>
+
+    <!-- Paso 3: los personajes trabajando en vivo -->
+    <section id="paso-trabajo" class="paso" hidden>
+      <h2>3. Tu equipo está trabajando</h2>
+      <div id="personajes" class="rejilla personajes"></div>
+      <ol id="bitacora" class="bitacora" aria-live="polite"></ol>
+    </section>
+
+    <!-- Paso 4: resultado -->
+    <section id="paso-fin" class="paso" hidden>
+      <h2 id="fin-titulo">Listo</h2>
+      <p id="fin-motivo"></p>
+      <p id="fin-costo" class="ayuda"></p>
+      <p id="fin-enlace"></p>
+      <div class="acciones">
+        <button type="button" id="otra">Armar otra oficina</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
