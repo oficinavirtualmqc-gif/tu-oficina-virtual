@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu Oficina Virtual</title>
+  <style>
+    :root { --fondo: var(--deska-bg, #fef8ee); --texto: var(--deska-fg, #2b2118); --rosa: #f57ab4; --amarillo: #fbc857; }
+    body { margin: 0; padding: 16px; font: 15px/1.45 system-ui, sans-serif; background: var(--fondo); color: var(--texto); }
+    h1 { font-size: 20px; margin: 0 0 12px; }
+    label { display: block; margin: 10px 0 4px; font-weight: 600; }
+    select, input, textarea { width: 100%; box-sizing: border-box; padding: 8px; border-radius: 8px; border: 1px solid #ccb; font: inherit; }
+    button { margin-top: 14px; width: 100%; padding: 12px; border: 0; border-radius: 10px; background: var(--rosa); color: #fff; font-weight: 700; font-size: 16px; cursor: pointer; }
+    button:disabled { opacity: .6; }
+    #pasos { list-style: none; padding: 0; margin: 14px 0; }
+    #pasos li { padding: 6px 10px; margin: 4px 0; border-radius: 8px; background: #fff8; border-left: 4px solid var(--amarillo); }
+    #pasos li.alto { border-color: #d33; }
+    .nota { font-size: 13px; opacity: .8; }
+  </style>
+</head>
+<body>
+  <h1>Tu Oficina Virtual</h1>
+  <form id="f">
+    <label for="perfil">Tu tipo de negocio</label>
+    <select id="perfil" required>
+      <option value="coach">Coach que vende productos</option>
+      <option value="fundacion">Fundación o asociación</option>
+      <option value="micro" selected>Microemprendedor</option>
+      <option value="consultorio">Consultorio o terapeuta</option>
+      <option value="estetica">Estética, spa o barbería</option>
+      <option value="escuela">Escuela, academia o cursos</option>
+      <option value="restaurante">Restaurante, café o comida</option>
+    </select>
+    <div id="preguntas"></div>
+    <button id="armar" type="submit">Armar mi oficina</button>
+    <p class="nota">Todo lo que entregan los agentes es un borrador: nada se publica en tu nombre.</p>
+  </form>
+  <ul id="pasos" aria-live="polite"></ul>
+  <script src="/__deska/sdk.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "descripcion": "Reglas de bloqueo: datos estructurados que el código revisa en cada entregable. No dependen del prompt, así que ninguna IA puede saltárselas. Si una regla se rompe, se aprieta el botón de emergencia o se regresa a Nala.",
+  "secretos": [
+    { "id": "llave_anthropic", "patron": "sk-ant-[A-Za-z0-9_-]{10,}" },
+    { "id": "llave_generica", "patron": "\\b(?:api[_-]?key|secret|token)\\s*[:=]\\s*\\S{12,}" },
+    { "id": "llave_privada", "patron": "-----BEGIN [A-Z ]*PRIVATE KEY-----" }
+  ],
+  "datosSensibles": [
+    { "id": "tarjeta", "patron": "\\b(?:\\d[ -]?){15,16}\\b" },
+    { "id": "curp", "patron": "\\b[A-Z]{4}\\d{6}[HM][A-Z]{5}[A-Z0-9]\\d\\b" },
+    { "id": "contrasena", "patron": "contrase(?:ñ|n)a\\s*[:=]" }
+  ],
+  "frasesProhibidas": [
+    "garantizado",
+    "garantizamos",
+    "100% seguro",
+    "100 % seguro",
+    "resultados asegurados",
+    "cura ",
+    "sin riesgo"
+  ],
+  "debenVenirDelUsuario": ["telefono", "correo", "precio"],
+  "accion": {
+    "secretos": "emergencia",
+    "datosSensibles": "emergencia",
+    "frasesProhibidas": "regresar_a_nala",
+    "debenVenirDelUsuario": "regresar_a_nala"
+  }
+}

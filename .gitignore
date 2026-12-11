@@ -1,0 +1,14 @@
+# Dependencias
+node_modules/
+
+# Llaves y secretos: nunca se suben (van como secretos de Cloudflare)
+.env
+.env.*
+.dev.vars
+*.key
+
+# Archivos locales de Cloudflare y del sistema
+.wrangler/
+.DS_Store
+Thumbs.db
+desktop.ini

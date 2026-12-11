@@ -1,0 +1,16 @@
+{
+  "name": "tu-oficina-virtual",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deskathon 2026: un equipo de agentes que le arma su oficina virtual a cualquier negocio pequeño.",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "*"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

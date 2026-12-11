@@ -1,0 +1,42 @@
+// Une el motor con el almacenamiento (KV de Cloudflare) y el cliente de Anthropic.
+// La llave vive como secreto del servidor (ANTHROPIC_API_KEY); nunca en el código.
+
+import { armarOficina } from "./motor/ciclo.js";
+import { huella } from "./motor/huella.js";
+
+const SIETE_DIAS = 7 * 24 * 60 * 60;
+
+export async function crearCliente(env) {
+  const { default: Anthropic } = await import("@anthropic-ai/sdk");
+  return new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+}
+
+/**
+ * Arma (o reutiliza) una oficina y la guarda 7 días.
+ * @param {object} env  bindings: OFICINAS (KV), ANTHROPIC_API_KEY, ALTO, TOPE_USD
+ */
+export async function armarYGuardar(env, perfilId, respuestas, { alEvento, cliente } = {}) {
+  const id = await huella(perfilId, respuestas ?? {});
+  const previa = await env.OFICINAS.get(id, "json");
+  if (previa?.estado === "lista") {
+    alEvento?.({ quien: "nala", fase: "reutiliza", texto: "Esta oficina ya estaba armada: se entrega sin volver a gastar." });
+    return { id, ...previa, reutilizada: true };
+  }
+
+  const resultado = await armarOficina({
+    perfilId,
+    respuestas,
+    cliente: cliente ?? (await crearCliente(env)),
+    env,
+    alEvento,
+  });
+  if (resultado.estado !== "invalida") {
+    await env.OFICINAS.put(id, JSON.stringify({ ...resultado, respuestas, creada: new Date().toISOString() }), { expirationTtl: SIETE_DIAS });
+  }
+  return { id, ...resultado };
+}
+
+export async function leerOficina(env, id) {
+  if (!/^[0-9a-f]{24}$/.test(id)) return null;
+  return env.OFICINAS.get(id, "json");
+}
