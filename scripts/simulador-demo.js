@@ -4,7 +4,7 @@
 
 import { crearSimulador } from "../tests/simulador.js";
 
-const ESPERA_MS = 700; // pausa por llamada, para que se vea a los personajes trabajar en vivo
+const ESPERA_MS = Number(process.env.ESPERA_MS ?? 700); // pausa por llamada, para ver a los personajes trabajar en vivo (0 en el simulador)
 
 function leerRespuestas(peticion) {
   const texto = peticion.messages[0].content;
