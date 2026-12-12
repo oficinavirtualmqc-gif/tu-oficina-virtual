@@ -11,9 +11,34 @@
 - **MCP para otros agentes:** `POST https://tov-deskathon.pages.dev/mcp` (`listar_perfiles`, `armar_oficina`, `ver_oficina`)
 - **Panel para Deska:** `deska-panel/`
 
-## El problema
+## En 30 segundos
 
-Microemprendedores, coaches, infoproductores, fundaciones y negocios locales hacen el trabajo de diez personas. Contestan WhatsApp a medianoche, publican cuando pueden y pierden clientes por no responder a tiempo. No pueden pagar un equipo ni aprender tecnología.
+| | |
+|---|---|
+| **Usuario** | Microemprendedores, coaches, infoproductores, fundaciones y negocios locales sin equipo ni conocimientos técnicos. |
+| **Dolor** | Operan todo a mano y a toda hora: WhatsApp, redes, catálogo y seguimiento. Contestan a medianoche, publican cuando pueden y cada cliente sin respuesta es una venta perdida. No pueden pagar un equipo ni aprender tecnología. |
+| **Deseo** | Delegar la operación y recuperar su tiempo sin perder el control de lo que sale a su nombre. |
+| **Solución** | Un workflow multiagente (orquestadora, planificador, salas en paralelo y verificadora) que con 6 respuestas entrega su oficina virtual lista. **Humano en el ciclo:** nada se publica sin su aprobación. |
+
+## Pruébalo
+
+1. Abre **https://tov-deskathon.pages.dev** en tu celular o computadora.
+2. Elige tu negocio (8 perfiles) y contesta 6 preguntas.
+3. Pulsa **"Armar mi oficina"**: verás a cada agente trabajar en vivo y al águila aprobar o mandar a corregir. Tarda unos 4 minutos porque cada sala se revisa de verdad.
+4. Pulsa **"Ver mi oficina"**: catálogo, posts, asistente de WhatsApp, plan de la semana y el costo en IA.
+5. Prueba el **botón de emergencia:** escribe un número de tarjeta en "Contacto". El sistema se detiene antes de llamar a la IA.
+
+¿Sin tiempo? Abre la **oficina de ejemplo** de arriba, que ya está armada.
+
+## Qué lo hace distinto
+
+| Lo que hay hoy | Tu Oficina Virtual |
+|---|---|
+| Chatbots que solo responden preguntas | Un equipo de agentes que **entrega trabajo hecho**: página, WhatsApp, posts, catálogo y plan |
+| Agencias que tardan días, con llamada de por medio y pensadas para empresas medianas | **Autoservicio** desde el celular, sin computadora, sin vendedor ni técnico |
+| IA que inventa precios o teléfonos | Un **verificador por código** bloquea cualquier dato que la persona no dio, y el águila revisa la calidad |
+| Costos ocultos | **Ves cuánto costó** tu oficina en IA, con topes de gasto |
+| Prototipos de laboratorio | Es el **espejo de una oficina real de 13 agentes** que ya opera una fundación y un negocio |
 
 ## Qué hace (de punta a punta)
 
@@ -41,7 +66,11 @@ La voz (ElevenLabs), las redes, Mercado Libre y Telegram están en **modo demost
 
 No es un chatbot: entrega trabajo hecho. Nada se envía ni se publica en tu nombre.
 
-## Cómo trabajan los agentes
+## Cómo usamos los agentes: dentro del producto y para construirlo
+
+**Dentro del producto:** Nala (Claude Opus) orquesta, un planificador (Sonnet) reparte, las salas (Haiku) trabajan en paralelo y el águila (Opus) verifica. Lo que falla regresa a Nala y solo eso se rehace, máximo 3 vueltas. Un verificador por código bloquea datos inventados, con botón de emergencia y topes de gasto. Otros agentes pueden usarlo por **MCP**.
+
+**Para construirlo:** Claude Code y Dex (Claude Code dentro de Deska), un agente por tarea y rama, con bitácora compartida y una revisión independiente del código (ver "Cómo se verifica").
 
 ```
 Usuario ─▶ Nala (orquesta) ─▶ Planificador ─▶ Salas en paralelo ─▶ Verificador por código ─▶ Águila (verifica)
