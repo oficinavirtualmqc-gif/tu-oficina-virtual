@@ -5,37 +5,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tu Oficina Virtual</title>
   <style>
-    /* Solo tema oscuro: colores fijos, no siguen el tema de Deska. */
-    :root { color-scheme: dark; --fondo: #0A0F1F; --texto: #E8EAF0; --azul: #2E6BFF; --violeta: #8B5CF6; --lima: #C8F560; }
+    /* Solo tema oscuro, con los mismos colores y formas que el sitio (public/estilo.css). */
+    :root { color-scheme: dark; --fondo: #0A0F1F; --tarjeta: #151B2E; --borde: #2A3150; --texto: #E8EAF0; --suave: #A8AFC6; --azul: #2E6BFF; --violeta: #8B5CF6; --lima: #C8F560; --rojo: #F97066; }
+    * { box-sizing: border-box; }
     body { margin: 0; padding: 16px; font: 15px/1.45 Inter, system-ui, sans-serif; background: var(--fondo); color: var(--texto); }
-    h1 { font-size: 22px; font-weight: 800; letter-spacing: -.03em; margin: 0 0 12px; background: linear-gradient(120deg, var(--azul), var(--violeta)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    label { display: block; margin: 10px 0 4px; font-weight: 600; }
-    select, input, textarea { width: 100%; box-sizing: border-box; padding: 8px; border-radius: 8px; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); font: inherit; background: var(--fondo); color: inherit; }
-    button { margin-top: 14px; width: 100%; padding: 12px; border: 0; border-radius: 999px; background: linear-gradient(120deg, var(--azul), var(--violeta)); color: #fff; font-weight: 700; font-size: 16px; cursor: pointer; }
-    button:disabled { opacity: .6; }
+    h1 { font-size: 22px; font-weight: 800; letter-spacing: -.03em; margin: 0 0 2px; background: linear-gradient(120deg, var(--azul), var(--violeta)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lema { margin: 0 0 14px; color: var(--suave); font-size: 13px; }
+    h2 { font-size: 16px; margin: 16px 0 8px; }
+    .perfiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .perfil { text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--borde); background: var(--tarjeta); color: var(--texto); font: inherit; cursor: pointer; }
+    .perfil strong { display: block; font-size: 14px; }
+    .perfil span { display: block; font-size: 12px; color: var(--suave); margin-top: 2px; }
+    .perfil:hover { border-color: #46507a; }
+    .perfil.elegido { border: 2px solid var(--lima); padding: 9px 11px; }
+    .nota-datos { font-size: 13px; color: var(--suave); margin: 0 0 6px; }
+    .campo { margin-top: 12px; }
+    label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; }
+    select, input, textarea { width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--borde); font: inherit; background: var(--tarjeta); color: inherit; }
+    textarea { min-height: 64px; resize: vertical; }
+    select:focus, input:focus, textarea:focus { outline: 2px solid var(--azul); outline-offset: 0; border-color: var(--azul); }
+    [aria-invalid="true"] { border-color: var(--rojo); }
+    .sugerencias { margin-top: 6px; width: auto; max-width: 100%; font-size: 13px; padding: 6px 8px; }
+    .fila-contacto { display: grid; grid-template-columns: 130px 1fr; gap: 6px; }
+    small { display: block; margin-top: 4px; font-size: 12px; color: var(--suave); }
+    .botones { display: flex; gap: 8px; margin-top: 16px; }
+    button.principal { flex: 1; padding: 12px; border: 0; border-radius: 999px; background: linear-gradient(120deg, var(--azul), var(--violeta)); color: #fff; font-weight: 700; font-size: 16px; cursor: pointer; }
+    button.secundario { padding: 12px 16px; border-radius: 999px; border: 1px solid var(--borde); background: var(--tarjeta); color: var(--texto); font: inherit; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    .error { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--rojo); color: #FECDCA; font-size: 13px; }
     #pasos { list-style: none; padding: 0; margin: 14px 0; }
-    #pasos li { padding: 6px 10px; margin: 4px 0; border-radius: 8px; background: color-mix(in srgb, currentColor 8%, transparent); border-left: 4px solid var(--lima); }
-    #pasos .ver { margin: 10px 0 4px; }
+    #pasos li { padding: 6px 10px; margin: 4px 0; border-radius: 8px; background: var(--tarjeta); border-left: 4px solid var(--lima); }
     #pasos li.alto { border-color: #D92D20; }
-    .nota { font-size: 13px; opacity: .8; }
+    #pasos .ver { width: 100%; margin: 10px 0 4px; padding: 12px; border: 0; border-radius: 999px; background: var(--lima); color: #0A0F1F; font-weight: 800; font-size: 16px; cursor: pointer; }
+    .nota { font-size: 13px; color: var(--suave); }
   </style>
 </head>
 <body>
   <h1>Tu Oficina Virtual</h1>
-  <form id="f">
-    <label for="perfil">Tu tipo de negocio</label>
-    <select id="perfil" required>
-      <option value="coach">Coach que vende productos</option>
-      <option value="infoproductor">Infoproductor (cursos y productos digitales)</option>
-      <option value="fundacion">Fundación o asociación</option>
-      <option value="micro" selected>Microemprendedor</option>
-      <option value="consultorio">Consultorio o terapeuta</option>
-      <option value="estetica">Estética, spa o barbería</option>
-      <option value="escuela">Escuela, academia o cursos</option>
-      <option value="restaurante">Restaurante, café o comida</option>
-    </select>
+  <p class="lema">Elige tu negocio, contesta 6 preguntas y tu equipo de agentes arma tu oficina.</p>
+
+  <section id="paso-perfil">
+    <h2>1. ¿Qué tipo de negocio tienes?</h2>
+    <div class="perfiles" id="perfiles"></div>
+  </section>
+
+  <form id="f" hidden novalidate>
+    <h2>2. Cuéntanos de tu negocio</h2>
+    <p class="nota-datos">Si no das un dato, no lo inventamos: aparece como [POR CONFIRMAR].</p>
     <div id="preguntas"></div>
-    <button id="armar" type="submit">Armar mi oficina</button>
+    <p class="error" id="error" role="alert" hidden></p>
+    <div class="botones">
+      <button class="secundario" id="volver" type="button">Volver</button>
+      <button class="principal" id="armar" type="submit">Armar mi oficina</button>
+    </div>
     <p class="nota">Todo lo que entregan los agentes es un borrador: nada se publica en tu nombre.</p>
   </form>
   <ul id="pasos" aria-live="polite"></ul>
