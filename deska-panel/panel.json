@@ -2,11 +2,14 @@
   "schema": 1,
   "id": "tu-oficina-virtual",
   "name": "Tu Oficina Virtual",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Elige tu tipo de negocio, contesta 6 preguntas y un equipo de agentes te arma tu oficina virtual.",
   "author": "Manos que Cuentan",
   "color": "#2e6bff",
   "category": "productivity",
+  "permissions": [
+    "open-url"
+  ],
   "network": [
     "tov-deskathon.pages.dev"
   ],

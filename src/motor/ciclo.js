@@ -109,7 +109,13 @@ export async function armarOficina({ perfilId, respuestas, cliente, env = {}, al
           prompt: VERIFICADORA,
           esquema: ESQUEMA_VERIFICADORA,
           // En vueltas de corrección solo revisa lo que se rehízo: lo que ya pasó no se vuelve a pagar ni a rechazar.
-          entrada: `${contexto}\n\nPlanes:\n${JSON.stringify(planes, null, 2)}\n\nEntregables a revisar:\n${JSON.stringify(aRevisar, null, 2)}`,
+          entrada:
+            `${contexto}\n\nPlanes:\n${JSON.stringify(planes, null, 2)}\n\nEntregables a revisar:\n${JSON.stringify(aRevisar, null, 2)}` +
+            (vuelta === 1
+              ? ""
+              : `\n\nVuelta de corrección ${vuelta}. En la vuelta anterior señalaste estos problemas:\n${JSON.stringify(Object.fromEntries(pendientes), null, 2)}\n` +
+                `Revisa SOLO si quedaron corregidos. Una sala pasa si ya no tiene esos problemas y no trae un dato que la persona no dio. ` +
+                `No busques problemas nuevos de estilo o de redacción: anótalos como sugerencia y deja que pase.`),
         });
         // Lo que manda es la revisión sala por sala, no el "aprobado" general: si el águila se contradice,
         // una sala marcada como "no pasa" se rehace aunque diga "aprobado".
@@ -127,7 +133,19 @@ export async function armarOficina({ perfilId, respuestas, cliente, env = {}, al
       }
 
       if (vuelta === LIMITES.vueltasMaximas) {
-        throw new Emergencia(`Después de ${vuelta} vueltas aún hay salas que no pasan: ${reporte.map((r) => r.sala_id).join(", ")}.`, "ciclo");
+        // Datos que la persona no dio (verificador por código): no se entregan nunca.
+        if (Object.keys(datos.porSala).length) {
+          throw new Emergencia(`Después de ${vuelta} vueltas aún hay salas que no pasan: ${reporte.map((r) => r.sala_id).join(", ")}.`, "ciclo");
+        }
+        // Observaciones de calidad del águila: se entrega todo como borrador y la sala queda marcada para que la persona la revise.
+        const observaciones = Object.fromEntries(reporte.map((r) => [r.sala_id, r.problemas ?? []]));
+        evento({
+          quien: "verificador",
+          fase: "aprueba",
+          vuelta,
+          texto: `Oficina entregada con observaciones del águila para que las revises: ${Object.keys(observaciones).join(", ")}`,
+        });
+        return { estado: "lista", perfilId, perfil: perfil.nombre, salas: perfil.salas, resultados, planes, bitacora, vueltas: vuelta, observaciones, costo: medidor.resumen() };
       }
 
       pendientes = new Map(reporte.map((r) => [r.sala_id, r.problemas ?? []]));

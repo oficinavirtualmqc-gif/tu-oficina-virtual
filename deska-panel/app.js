@@ -24,6 +24,23 @@ function anotar(texto, clase = "") {
   pasos.append(li);
 }
 
+// Dentro de Deska no se abren pestañas (window.open, target=_blank): el enlace se abre con deska.openUrl,
+// desde un clic y con el permiso "open-url" declarado en panel.json.
+function verOficina(url) {
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.className = "ver";
+  boton.textContent = "Ver mi oficina";
+  boton.addEventListener("click", async () => {
+    try {
+      await window.deska.openUrl(url);
+    } catch (e) {
+      anotar(`No se pudo abrir el enlace (${e?.code ?? e?.message ?? "error"}). Ábrelo en tu navegador: ${url}`, "alto");
+    }
+  });
+  pasos.append(boton);
+}
+
 await window.deska?.ready();
 
 $("#f").addEventListener("submit", async (ev) => {
@@ -47,7 +64,10 @@ $("#f").addEventListener("submit", async (ev) => {
         const datos = JSON.parse(b.match(/^data: (.*)$/m)?.[1] ?? "{}");
         if (tipo === "paso") anotar(datos.texto, datos.fase === "alto" ? "alto" : "");
         if (tipo === "fin") {
-          if (datos.estado === "lista") anotar(`Tu oficina está lista (${API}/oficina/?id=${datos.id}). Costo en IA: $${datos.costo?.costoUsd ?? 0} USD.`);
+          if (datos.estado === "lista") {
+            anotar(`Tu oficina está lista. Costo en IA: $${datos.costo?.costoUsd ?? 0} USD.`);
+            verOficina(`${API}/oficina/?id=${encodeURIComponent(datos.id)}`);
+          }
           else anotar(`Se detuvo: ${datos.motivo ?? (datos.errores ?? []).join(" ")}`, "alto");
         }
       }

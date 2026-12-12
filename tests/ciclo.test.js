@@ -89,11 +89,23 @@ test("el águila rechaza, Nala corrige y al final se aprueba", async () => {
   assert.equal(revisiones, 2);
 });
 
-test("tope de vueltas: si nunca pasa, se aprieta el botón de emergencia", async () => {
+test("tope de vueltas: si el águila sigue con observaciones, se entrega con ellas marcadas (no se aprieta el botón)", async () => {
   const cliente = crearSimulador({
     aguilaResponde: () => ({ emergencia: vacio, aprobado: false, revision: [{ sala_id: "redes", pasa: false, problemas: ["mal"] }] }),
   });
   const r = await armarOficina({ perfilId: "restaurante", respuestas: RESPUESTAS, cliente });
-  assert.equal(r.estado, "detenida");
-  assert.equal(r.origen, "ciclo");
+  assert.equal(r.estado, "lista");
+  assert.equal(r.vueltas, 3);
+  assert.deepEqual(r.observaciones, { redes: ["mal"] });
+  assert.ok(r.bitacora.some((e) => /con observaciones/.test(e.texto)));
+});
+
+test("en vueltas de corrección el águila recibe los problemas que señaló y solo revisa eso", async () => {
+  const cliente = crearSimulador({
+    aguilaResponde: () => ({ emergencia: vacio, aprobado: false, revision: [{ sala_id: "redes", pasa: false, problemas: ["post 5 insinúa un local"] }] }),
+  });
+  await armarOficina({ perfilId: "restaurante", respuestas: RESPUESTAS, cliente });
+  const aguila = cliente.peticiones.filter((p) => JSON.stringify(p).includes("Vuelta de corrección"));
+  assert.ok(aguila.length >= 1, "el águila recibe la vuelta de corrección");
+  assert.ok(JSON.stringify(aguila[0]).includes("post 5 insinúa un local"), "con los problemas que señaló antes");
 });

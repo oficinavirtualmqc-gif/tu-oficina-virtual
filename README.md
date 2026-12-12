@@ -123,7 +123,7 @@ Para instalarlo:
 1. Descarga este repositorio (o clónalo) en tu computadora.
 2. En Deska abre el **Marketplace** → **Yours** → **My panels** → **Create a panel** (la pantalla *Build a panel*) y elige **Load a folder**.
 3. Elige la carpeta `deska-panel`. Deska revisa el paquete y muestra lo que haya que corregir en **What to fix**.
-4. Agrégalo al lienzo (también aparece al buscarlo en el menú **New**, Ctrl/Cmd + Shift + E), elige tu negocio, contesta las preguntas y pulsa **"Armar mi oficina"**. Al terminar, el panel te da el enlace de tu oficina y su costo en IA.
+4. Agrégalo al lienzo (también aparece al buscarlo en el menú **New**, Ctrl/Cmd + Shift + E), elige tu negocio, contesta las preguntas y pulsa **"Armar mi oficina"**. Al terminar, el panel muestra el costo en IA y el botón **"Ver mi oficina"**, que la abre con `deska.openUrl` (Deska pregunta una vez si permites abrir `tov-deskathon.pages.dev`).
 
 ### 2. Para que otros agentes de Deska usen sus acciones (MCP)
 
