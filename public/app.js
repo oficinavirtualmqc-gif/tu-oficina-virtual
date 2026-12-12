@@ -54,7 +54,8 @@ function mostrar(paso) {
     sec.hidden = nombre !== paso;
     sec.classList.toggle("activo", nombre === paso);
   }
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  // La portada va arriba: al cambiar de paso, se baja a la sección del formulario, no al inicio de la página.
+  document.getElementById("arma")?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 // ---------- Paso 1: perfiles ----------
