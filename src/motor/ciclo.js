@@ -82,7 +82,12 @@ export async function armarOficina({ perfilId, respuestas, cliente, env = {}, al
             quien: `sala:${s.id}`,
             prompt: promptSala(s.tipo),
             esquema: ESQUEMA_SALA,
-            entrada: `${contexto}\n\nSala: ${s.nombre}\nEncargo de Nala: ${e.instruccion}\nPlan: ${JSON.stringify(planes[s.id] ?? {})}`,
+            entrada:
+              `${contexto}\n\nSala: ${s.nombre}\nEncargo de Nala: ${e.instruccion}\nPlan: ${JSON.stringify(planes[s.id] ?? {})}` +
+              // En una vuelta de corrección, la sala recibe lo que entregó y lo que el águila le pidió cambiar.
+              (resultados[s.id]
+                ? `\n\nTu entrega anterior (conserva lo que estaba bien):\n${JSON.stringify(resultados[s.id], null, 2)}\n\nProblemas que encontró el águila:\n${JSON.stringify(pendientes?.get(s.id) ?? [], null, 2)}`
+                : ""),
           });
           evento({ quien: s.tipo, sala: s.id, fase: "listo", vuelta, texto: `${s.nombre}: entregado` });
         }),
