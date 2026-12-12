@@ -153,9 +153,7 @@ button:disabled { opacity: .55; cursor: wait; }
 .bitacora li { margin: .2rem 0; }
 
 /* Sugerencias del formulario y contacto por tipo */
-.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .2rem; }
-.chip { min-height: 36px; padding: .35rem .8rem; border-radius: 999px; border: 1px solid currentColor; background: transparent; color: inherit; font: inherit; font-size: .9rem; cursor: pointer; opacity: .85; }
-.chip:hover, .chip:focus-visible { opacity: 1; }
+.sugerencias { margin-top: .2rem; }
 .fila-contacto { display: grid; grid-template-columns: minmax(110px, 38%) 1fr; gap: .5rem; }
 @media (max-width: 420px) { .fila-contacto { grid-template-columns: 1fr; } }
 [aria-invalid="true"] { outline: 2px solid #e5484d; outline-offset: 1px; }

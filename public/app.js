@@ -128,24 +128,24 @@ const REGLAS = {
   ciudad: { valido: (v) => /^[\p{L}][\p{L}\s.,'-]*$/u.test(v), error: "La ciudad solo lleva letras, sin números." },
 };
 
-function chips(campo, lista, { reemplaza = false } = {}) {
-  const caja = document.createElement("div");
-  caja.className = "chips";
-  for (const s of lista) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "chip";
-    b.textContent = s;
-    b.addEventListener("click", () => {
-      const actual = campo.value.trim();
-      if (reemplaza) campo.value = s;
-      else if (!actual.toLowerCase().includes(s.toLowerCase())) campo.value = actual ? `${actual}, ${s}` : s;
-      campo.dispatchEvent(new Event("input"));
-      campo.focus();
-    });
-    caja.appendChild(b);
-  }
-  return caja;
+// Lista desplegable de sugerencias: al elegir una, se agrega al campo (que sigue siendo editable).
+function selector(campo, lista, { reemplaza = false, texto = "Elige una sugerencia…" } = {}) {
+  const sel = document.createElement("select");
+  sel.className = "sugerencias";
+  sel.setAttribute("aria-label", `Sugerencias para: ${campo.closest(".campo")?.querySelector("label")?.textContent ?? ""}`);
+  sel.add(new Option(texto, ""));
+  for (const s of lista) sel.add(new Option(s, s));
+  sel.addEventListener("change", () => {
+    const s = sel.value;
+    if (!s) return;
+    const actual = campo.value.trim();
+    if (reemplaza) campo.value = s;
+    else if (!actual.toLowerCase().includes(s.toLowerCase())) campo.value = actual ? `${actual}, ${s}` : s;
+    sel.value = "";
+    campo.dispatchEvent(new Event("input"));
+    campo.focus();
+  });
+  return sel;
 }
 
 function pintarFormulario() {
@@ -201,7 +201,7 @@ function pintarFormulario() {
       if (p.obligatoria) campo.required = true;
       if (p.id === "ciudad") campo.autocomplete = "address-level2";
       if (p.id === "negocio") campo.autocomplete = "organization";
-      ayuda.textContent = p.id === "oferta" ? "Toca una sugerencia o escribe lo tuyo. Si pones precios, que sean los reales: no inventamos ninguno." : `Máximo ${p.max} caracteres`;
+      ayuda.textContent = p.id === "oferta" ? "Elige de la lista o escribe lo tuyo. Si pones precios, que sean los reales: no inventamos ninguno." : `Máximo ${p.max} caracteres`;
     }
     if (p.id !== "contacto") {
       campo.id = `c-${p.id}`;
@@ -226,7 +226,7 @@ function pintarSugerencias(perfil) {
     const lugar = $(`#sug-${id}`);
     if (!lugar) continue;
     const lista = Array.isArray(SUGERENCIAS[id]) ? SUGERENCIAS[id] : SUGERENCIAS[id][perfil] ?? [];
-    lugar.replaceChildren(chips($(`#c-${id}`), lista, { reemplaza: id === "ciudad" }));
+    lugar.replaceChildren(selector($(`#c-${id}`), lista, id === "ciudad" ? { reemplaza: true, texto: "Elige tu ciudad…" } : { texto: "Elige de la lista (puedes elegir varias)…" }));
   }
 }
 
