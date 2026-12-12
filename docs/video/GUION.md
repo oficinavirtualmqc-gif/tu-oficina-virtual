@@ -23,16 +23,15 @@
 
 Voz: unas 190 palabras, para terminar en **1:55** y dejar 5 segundos de margen. El inicio va rápido a propósito (hook y dolor, unas 3 palabras por segundo); el resto, con calma. Si se pasa, recorta primero la toma de la oficina real, nunca la de Deska: vale hasta 10 puntos extra.
 
-## Qué cambia respecto a la primera versión (1:40)
-- **Deska pasa de 15 a 25 segundos** y usa tomas reales: la captura del panel en tu lienzo, el panel funcionando y el MCP conectado. Antes la escena mostraba una oficina de prueba anterior ("Dulces Doña Mary") y no se veía Deska.
-- **El rechazo del águila se nombra con lo que pasó de verdad** en la oficina de Laura.
-- **Se recortan 5 segundos de la entrada y 5 de "por dentro"** para pagar el tiempo de Deska.
-- **Se reutiliza lo ya hecho:** hook, dolor, entrada, resultado, diagrama, imágenes, música y efectos se quedan. Solo hay que regenerar en ElevenLabs las líneas de voz que cambiaron (entrada, agentes, por dentro y Deska), unos 400 créditos.
+## Versión 2 del video (12 dic): lo que se grabó de verdad
+Arely decidió armar la oficina completa **en el sitio publicado**, no dentro de Deska, y usar como prueba de Deska su captura del panel en el lienzo.
 
-## Tomas que faltan
-1. **Panel en Deska funcionando** (te toca a ti): graba la pantalla con el panel en el lienzo. Gratis: tarjeta de prueba `4242 4242 4242 4242` en "¿Cómo te contactan?" → freno en rojo. Con tu OK (unos 0.50 USD): una oficina completa y el botón "Ver mi oficina".
-2. **MCP conectado** (te toca a ti, o lo grabo yo en una terminal): `claude mcp list` mostrando Connected. Usar `armar_oficina` de verdad cuesta lo mismo que una oficina.
-3. **Ya la tenemos:** la captura del lienzo del 12 de diciembre, 07:11. Antes de usarla se recorta la barra de tareas de Windows.
+- **Duración:** se queda en **1:40**, con los mismos tiempos y la misma voz de la versión 1. No se regeneró voz en ElevenLabs.
+- **Oficina nueva de Laura, armada con la IA real el 12 dic:** 6 salas, 1 revisión del águila, **1 min 53 s** y **$0.29 USD** de IA (con el catálogo final, $0.2925). Enlace: https://tov-deskathon.pages.dev/oficina/?id=5900ebd60cbb3362ce380aa0
+- **Cuadros cambiados** (de entrada a costo): perfil, preguntas, Armar mi oficina, agentes trabajando, "¡Listo!", la oficina, el catálogo final con el kit sin precio y el costo.
+- **Rechazo del águila:** esta vez aprobó a la primera. El cuadro del rechazo (el post de varios sabores de té) viene de la **prueba real anterior** de Laura y lo dice en pantalla.
+- **Deska:** la captura del panel "Tu Oficina Virtual" en el lienzo de Deska, junto a los archivos del proyecto (12 dic, 07:11), recortada sin la barra de Windows. El MCP se queda como estaba.
+- **Detalle conocido:** la voz dice "en tres minutos"; en pantalla se ve 1 min 53 s.
 
 ## Producción (decidido por Arely)
 
