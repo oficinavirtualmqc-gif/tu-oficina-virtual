@@ -13,6 +13,9 @@
     .paquete dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem .6rem; font-size: .92rem; }
     .paquete dt { color: var(--suave); }
     .paquete dd { margin: 0; }
+    .paquete .precio-paquete { margin: auto 0 0; padding-top: .6rem; font-weight: 700; white-space: normal; overflow-wrap: anywhere; }
+    .paquete { display: flex; flex-direction: column; }
+    .acciones { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
   </style>
 </head>
 <body>
@@ -27,7 +30,7 @@
       <ul id="reglas"></ul>
       <p class="ayuda">El costo de IA de cada oficina y de cada flujo se ve en "Costos y paquete", dentro de tu oficina.</p>
     </section>
-    <p><a href="../" class="boton-sec">Armar mi oficina</a></p>
+    <p class="acciones"><a href="../#arma" class="boton-principal">Arma tu demo gratis personalizada</a> <span class="ayuda">Tarda unos minutos y no necesitas saber de tecnología.</span></p>
   </main>
   <script type="module">
     const $ = (s) => document.querySelector(s);
@@ -36,8 +39,12 @@
     for (const p of paquetes) {
       const ul = el("ul");
       p.incluye.forEach((i) => ul.append(el("li", { textContent: i })));
-      const dl = el("dl", {}, el("dt", { textContent: "Instalación" }), el("dd", { textContent: p.instalacion }), el("dt", { textContent: "Soporte" }), el("dd", { textContent: p.soporte }), el("dt", { textContent: "Precio" }), el("dd", { textContent: p.precio }));
-      $("#paquetes").append(el("article", { className: "flujo paquete" }, el("h2", { textContent: p.nombre }), el("p", { className: "ayuda", textContent: p.para }), ul, dl));
+      // Lo que Arely aún no decide no se publica como "[POR CONFIRMAR]": se explica que se cotiza.
+      const pendiente = (v) => !v || /POR CONFIRMAR/.test(v);
+      const dl = el("dl", {}, el("dt", { textContent: "Instalación" }), el("dd", { textContent: pendiente(p.instalacion) ? "100 % remota" : p.instalacion }));
+      if (!pendiente(p.soporte)) dl.append(el("dt", { textContent: "Soporte" }), el("dd", { textContent: p.soporte }));
+      const precio = el("p", { className: "precio-paquete", textContent: pendiente(p.precio) ? "Precio: se cotiza según tu negocio" : `Precio: ${p.precio}` });
+      $("#paquetes").append(el("article", { className: "flujo paquete" }, el("h2", { textContent: p.nombre }), el("p", { className: "ayuda", textContent: p.para }), ul, dl, precio));
     }
     reglas.forEach((r) => $("#reglas").append(el("li", { textContent: r })));
   </script>

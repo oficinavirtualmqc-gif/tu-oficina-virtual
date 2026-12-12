@@ -31,7 +31,7 @@ export const PAQUETES = [
     id: "completo",
     nombre: "Completo",
     para: "Quien quiere operar desde el celular: videos y ventas en línea por chat.",
-    incluye: ["Todo lo de Negocio", "Videos para redes con voz (ElevenLabs), por chat y con aprobación", "Foto del producto por Telegram → publicación en Mercado Libre, con aprobación"],
+    incluye: ["Todo lo de Negocio", "Videos para redes con voz (ElevenLabs), por chat y con aprobación (hoy en modo demostración)", "Foto del producto por Telegram → publicación en Mercado Libre, con aprobación (hoy en modo demostración)"],
     flujos: ["catálogo", "video para redes", "foto a Mercado Libre"],
     salas: "perfil completo",
     instalacion: POR_CONFIRMAR,
@@ -44,7 +44,7 @@ export const REGLAS_DE_COSTO = [
   "Todo es 100 % remoto. La sesión presencial es opcional, con costo adicional, en la oficina del Centro.",
   "Las herramientas las paga el cliente con sus propias cuentas: API de Claude, ElevenLabs, Mercado Libre (sus comisiones) y redes.",
   "Costo de IA por cliente = costo medido al armar su oficina + costo medido de sus flujos del mes.",
-  "Precio de venta = costo de IA medido + instalación + soporte [POR CONFIRMAR].",
+  "Precio de venta = costo de IA medido + instalación + soporte. Se cotiza para cada negocio.",
 ];
 
 /**
