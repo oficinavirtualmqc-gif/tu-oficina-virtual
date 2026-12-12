@@ -27,7 +27,7 @@ export const LIMITES = {
   topeUsdPorOficina: 1.0,
   // Topes del servicio (PLAN §8.8). Se pueden cambiar con variables: OFICINAS_POR_VISITANTE,
   // MENSAJES_POR_VISITANTE y TOPE_MENSUAL_USD. Los valores finales los decide Arely [POR CONFIRMAR].
-  oficinasPorVisitanteAlDia: 5,
+  oficinasPorVisitanteAlDia: 10,
   mensajesConIaPorVisitanteAlDia: 30,
   topeUsdMensual: 20,
 };
