@@ -3,52 +3,187 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tu Oficina Virtual</title>
+  <title>Tu Oficina Virtual · Tu equipo virtual te ayuda</title>
+  <meta name="description" content="Contestas 6 preguntas y un equipo de agentes de IA te arma tu oficina: WhatsApp, redes, catálogo y plan de la semana. Tú solo apruebas." />
   <link rel="stylesheet" href="estilo.css" />
+  <link rel="stylesheet" href="inicio.css" />
 </head>
 <body>
-  <header class="cabecera">
-    <h1>Tu Oficina Virtual</h1>
-    <p>Elige tu tipo de negocio, contesta 6 preguntas y un equipo de agentes te arma tu oficina.</p>
+  <nav class="barra">
+    <a class="logo" href="#inicio" aria-label="Tu Oficina Virtual, inicio">
+      <span class="ventana" aria-hidden="true"><i></i><i></i><i></i><i class="encendida"></i></span>
+      <span><b>Tu Oficina</b> <b class="deg">Virtual</b><small>Un programa de la Fundación Manos que Cuentan A.C.</small></span>
+    </a>
+    <div class="enlaces">
+      <a href="#como">Cómo funciona</a>
+      <a href="#equipo">Tu equipo</a>
+      <a href="#preguntas">Preguntas</a>
+      <a class="pildora-lima" href="#arma">Armar la mía</a>
+    </div>
+  </nav>
+
+  <!-- Portada -->
+  <header id="inicio" class="portada">
+    <div>
+      <p class="eti">Oficina virtual con inteligencia artificial</p>
+      <h1>Tu negocio tiene mucho trabajo. <span class="deg">Tu equipo virtual</span> te ayuda con él.</h1>
+      <p class="bajada">Contestas 6 preguntas y un equipo de agentes de IA te arma tu oficina: asistente de WhatsApp, posts y calendario de redes, catálogo y plan de la semana. Todo queda como borrador: <b>tú solo apruebas</b>.</p>
+      <p class="nota-fuerte">No necesitas computadora ni saber de tecnología.</p>
+      <div class="botones">
+        <a class="pildora-deg" href="#arma">Armar mi oficina</a>
+        <a class="pildora-lima" href="#como">Ver cómo funciona</a>
+      </div>
+    </div>
+    <div class="mosaico" aria-label="Algunos integrantes de tu equipo">
+      <img src="personajes/nala.png" alt="Nala, la orquestadora" />
+      <img src="personajes/catalogo.png" alt="Conejita, catálogo" />
+      <img src="personajes/redes.png" alt="Zorrita, redes" />
+      <img src="personajes/clientes.png" alt="Perrito, WhatsApp" />
+      <img src="personajes/multimedia.png" alt="Búho, diseño" />
+      <img src="personajes/ml.png" alt="Mapache, tienda en línea" />
+    </div>
   </header>
 
-  <main>
-    <!-- Paso 1: perfil -->
-    <section id="paso-perfil" class="paso activo">
-      <h2>1. ¿Qué tipo de negocio tienes?</h2>
-      <div id="perfiles" class="rejilla"></div>
-    </section>
-
-    <!-- Paso 2: preguntas (ajolote) -->
-    <section id="paso-preguntas" class="paso" hidden>
-      <h2>2. Cuéntanos de tu negocio</h2>
-      <p class="ayuda">Las respuestas son tuyas: si no das un dato, no lo inventamos (aparece como [POR CONFIRMAR]).</p>
-      <form id="formulario" novalidate></form>
-      <div class="acciones">
-        <button type="button" id="volver">Volver</button>
-        <button type="submit" form="formulario" id="armar">Armar mi oficina</button>
+  <main class="inicio">
+    <!-- Dolores -->
+    <section class="bloque">
+      <p class="eti">¿Te suena?</p>
+      <h2>Vendes, atiendes, publicas, cotizas… y todo lo haces tú.</h2>
+      <div class="cuatro">
+        <article class="cristal"><span class="ico">📱</span><h3>Las redes nunca paran</h3><p>Todos los días hay que publicar algo, y no siempre hay tiempo ni ideas.</p></article>
+        <article class="cristal"><span class="ico">🗂️</span><h3>El catálogo está regado</h3><p>Las fotos, los precios y las descripciones están en el celular, en chats y en papelitos.</p></article>
+        <article class="cristal"><span class="ico">💬</span><h3>WhatsApp no deja de sonar</h3><p>Las mismas preguntas una y otra vez, y los clientes que no contestas a tiempo no vuelven.</p></article>
+        <article class="cristal"><span class="ico">🎗️</span><h3>Tu causa necesita de ti</h3><p>Tus clientes, pacientes o beneficiarios te necesitan, y lo administrativo te roba ese tiempo.</p></article>
       </div>
-      <p id="error-formulario" class="error" hidden></p>
     </section>
 
-    <!-- Paso 3: los personajes trabajando en vivo -->
-    <section id="paso-trabajo" class="paso" hidden>
-      <h2>3. Tu equipo está trabajando</h2>
-      <div id="personajes" class="rejilla personajes"></div>
-      <ol id="bitacora" class="bitacora" aria-live="polite"></ol>
+    <!-- Cómo funciona -->
+    <section id="como" class="bloque">
+      <p class="eti">Cómo funciona</p>
+      <h2>De 6 respuestas a tu equipo trabajando</h2>
+      <ol class="pasos-num">
+        <li class="cristal"><b>1</b><h3>Eliges tu negocio</h3><p>Coach, infoproductor, fundación, microemprendedor, consultorio, estética, escuela o restaurante.</p></li>
+        <li class="cristal"><b>2</b><h3>Contestas 6 preguntas</h3><p>Como en una plática: qué ofreces, a quién, dónde y en qué tono.</p></li>
+        <li class="cristal"><b>3</b><h3>Tu equipo trabaja en vivo</h3><p>Nala reparte, cada sala hace su parte y el águila revisa. Lo que falla, se corrige.</p></li>
+        <li class="cristal"><b>4</b><h3>Tú apruebas</h3><p>Recibes tu oficina con todo en borrador y ves cuánto costó en IA. Nada se publica sin tu "sí".</p></li>
+      </ol>
     </section>
 
-    <!-- Paso 4: resultado -->
-    <section id="paso-fin" class="paso" hidden>
-      <h2 id="fin-titulo">Listo</h2>
-      <p id="fin-motivo"></p>
-      <p id="fin-costo" class="ayuda"></p>
-      <p id="fin-enlace"></p>
-      <div class="acciones">
-        <button type="button" id="otra">Armar otra oficina</button>
+    <!-- El equipo -->
+    <section id="equipo" class="bloque">
+      <p class="eti">Tu equipo</p>
+      <h2>Cada sala, un asistente con una tarea</h2>
+      <p class="sub">Así se reparte el trabajo en tu oficina. Los modelos de IA cambian según lo que hace falta pensar: el caro solo donde importa.</p>
+      <div class="equipo">
+        <article class="cristal"><img src="personajes/nala.png" alt="" /><div><h3>Nala</h3><p>Orquesta: decide qué hace cada sala y te deja el plan de la semana.</p></div></article>
+        <article class="cristal"><img src="personajes/catalogo.png" alt="" /><div><h3>Conejita</h3><p>Ordena tu catálogo o menú. Solo pone los precios que tú diste.</p></div></article>
+        <article class="cristal"><img src="personajes/clientes.png" alt="" /><div><h3>Perrito</h3><p>Prepara tu asistente de WhatsApp y las respuestas frecuentes.</p></div></article>
+        <article class="cristal"><img src="personajes/redes.png" alt="" /><div><h3>Zorrita</h3><p>Escribe tus posts, el calendario de la semana y guiones de video.</p></div></article>
+        <article class="cristal"><img src="personajes/multimedia.png" alt="" /><div><h3>Búho</h3><p>Arma tu pieza gráfica con los colores de tu negocio.</p></div></article>
+        <article class="cristal"><img src="personajes/ml.png" alt="" /><div><h3>Mapache</h3><p>Prepara tus fichas de Mercado Libre, también desde una foto.</p></div></article>
+        <article class="cristal"><img src="personajes/fondos.png" alt="" /><div><h3>Panda</h3><p>Para fundaciones: carta a donantes y qué apoyos buscar.</p></div></article>
+        <article class="cristal aguila"><span class="ico-grande">🦅</span><div><h3>Águila</h3><p>Verifica todo. Si algo no cumple, regresa a corregirse.</p></div></article>
       </div>
+    </section>
+
+    <!-- Franja -->
+    <section class="franja">
+      <h2>No tienes que ser <span class="lima">trafficker</span> ni experto en tecnología</h2>
+      <p>Tu equipo virtual hace el trabajo pesado y tú decides. Lo que sale hacia fuera (publicar, enviar, cobrar) siempre lo apruebas tú.</p>
+      <div class="cuatro chico">
+        <div><s>Publicar a destiempo</s><b>Calendario listo</b></div>
+        <div><s>Contestar a medianoche</s><b>Respuestas preparadas</b></div>
+        <div><s>Precios inventados</s><b>Solo tus datos</b></div>
+        <div><s>Costos ocultos</s><b>Ves cuánto costó</b></div>
+      </div>
+    </section>
+
+    <!-- Confianza -->
+    <section class="bloque dos">
+      <div>
+        <p class="eti">Con reglas claras</p>
+        <h2>Una oficina en la que puedes confiar</h2>
+        <ul class="checks">
+          <li><b>No inventa datos:</b> un verificador revisa que cada precio, teléfono o correo sea tuyo.</li>
+          <li><b>Botón de emergencia:</b> si escribes una tarjeta o un dato delicado, se detiene antes de usar la IA.</li>
+          <li><b>Topes de gasto</b> por oficina y costo visible en cada paso.</li>
+          <li><b>Tus respuestas no se muestran</b> y tu oficina se borra a los 7 días.</li>
+        </ul>
+      </div>
+      <aside class="cristal destacado">
+        <p class="eti">Nace de una oficina real</p>
+        <h3>Así trabajamos nosotros</h3>
+        <p>En la Fundación Manos que Cuentan usamos una oficina de 13 asistentes todos los días. Tu Oficina Virtual lleva ese mismo modelo a tu negocio.</p>
+        <a class="pildora-lima" href="paquetes/">Ver paquetes</a>
+      </aside>
+    </section>
+
+    <!-- El producto (flujo original, sin cambios de lógica) -->
+    <section id="arma" class="bloque flujo-arma">
+      <p class="eti">Arma tu oficina</p>
+      <h2>Pruébalo ahora: tarda unos minutos</h2>
+
+      <!-- Paso 1: perfil -->
+      <section id="paso-perfil" class="paso activo">
+        <h3 class="titulo-paso">1. ¿Qué tipo de negocio tienes?</h3>
+        <div id="perfiles" class="rejilla"></div>
+      </section>
+
+      <!-- Paso 2: preguntas (ajolote) -->
+      <section id="paso-preguntas" class="paso" hidden>
+        <h3 class="titulo-paso">2. Cuéntanos de tu negocio</h3>
+        <p class="ayuda">Las respuestas son tuyas: si no das un dato, no lo inventamos (aparece como [POR CONFIRMAR]).</p>
+        <form id="formulario" novalidate></form>
+        <div class="acciones">
+          <button type="button" id="volver">Volver</button>
+          <button type="submit" form="formulario" id="armar">Armar mi oficina</button>
+        </div>
+        <p id="error-formulario" class="error" hidden></p>
+      </section>
+
+      <!-- Paso 3: los personajes trabajando en vivo -->
+      <section id="paso-trabajo" class="paso" hidden>
+        <h3 class="titulo-paso">3. Tu equipo está trabajando</h3>
+        <div id="personajes" class="rejilla personajes"></div>
+        <ol id="bitacora" class="bitacora" aria-live="polite"></ol>
+      </section>
+
+      <!-- Paso 4: resultado -->
+      <section id="paso-fin" class="paso" hidden>
+        <h3 class="titulo-paso" id="fin-titulo">Listo</h3>
+        <p id="fin-motivo"></p>
+        <p id="fin-costo" class="ayuda"></p>
+        <p id="fin-enlace"></p>
+        <div class="acciones">
+          <button type="button" id="otra">Armar otra oficina</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- Preguntas -->
+    <section id="preguntas" class="bloque">
+      <p class="eti">Preguntas frecuentes</p>
+      <h2>Lo que nos preguntan</h2>
+      <div class="faq">
+        <details class="cristal"><summary>¿Necesito saber de tecnología o de marketing digital?</summary><p>No. Contestas 6 preguntas en lenguaje simple y recibes todo listo para revisar. Funciona desde el celular.</p></details>
+        <details class="cristal"><summary>¿Los asistentes publican o le contestan solos a mis clientes?</summary><p>No. Todo queda como borrador. Lo que sale hacia fuera (publicar, enviar, cobrar) siempre lo apruebas tú.</p></details>
+        <details class="cristal"><summary>¿Qué pasa si no doy un precio o un teléfono?</summary><p>No se inventa: queda marcado como [POR CONFIRMAR] y tú lo completas antes de publicar.</p></details>
+        <details class="cristal"><summary>¿Qué pasa con mis datos?</summary><p>Tus respuestas no se muestran a nadie y tu oficina se borra a los 7 días. Si escribes un dato delicado, como una tarjeta, el sistema se detiene.</p></details>
+        <details class="cristal"><summary>¿Quién paga las herramientas de IA?</summary><p>Las herramientas de IA las paga el cliente con sus propias cuentas. En tu oficina ves cuánto costó cada paso.</p></details>
+        <details class="cristal"><summary>¿Es presencial o a distancia?</summary><p>100 % remoto. Si hace falta, hay una sesión presencial opcional, con costo adicional, en la zona Centro de la CDMX.</p></details>
+        <details class="cristal"><summary>¿Cuánto cuesta?</summary><p>Depende del paquete que necesites. Mira los <a href="paquetes/">paquetes</a>; el precio está por confirmar.</p></details>
+      </div>
+    </section>
+
+    <!-- Cierre -->
+    <section class="cierre">
+      <h2>¿Lo platicamos?</h2>
+      <p>Arma tu oficina en unos minutos y mira cómo trabajaría tu equipo virtual.</p>
+      <a class="pildora-lima" href="#arma">Armar mi oficina</a>
     </section>
   </main>
+
+  <footer class="pie">Tu Oficina Virtual · un programa de la Fundación Manos que Cuentan A.C. · Zona Centro, CDMX · Los ejemplos de esta página son con datos de ejemplo.</footer>
 
   <script type="module" src="app.js"></script>
 </body>

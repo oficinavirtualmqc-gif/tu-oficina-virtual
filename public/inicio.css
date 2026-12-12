@@ -1,0 +1,92 @@
+/* Página de inicio: presentación al estilo de la marca (noche, cristal, degradado azul→violeta y lima). */
+html { scroll-behavior: smooth; }
+.deg { background: var(--degradado); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lima { color: var(--lima); }
+.eti { margin: 0 0 .4rem; font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--lima); }
+
+/* Barra */
+.barra { max-width: 1100px; margin: 0 auto; padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; line-height: 1.1; }
+.logo small { display: block; font-size: .7rem; color: var(--suave); font-weight: 400; }
+.ventana { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: 30px; height: 30px; padding: 4px; border-radius: 8px; background: var(--degradado); }
+.ventana i { background: rgba(255,255,255,.85); border-radius: 2px; }
+.ventana i.encendida { background: var(--lima); }
+.enlaces { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.enlaces a { color: var(--suave); text-decoration: none; font-size: .85rem; padding: .4rem .7rem; border-radius: 999px; border: 1px solid var(--borde); }
+.enlaces a:hover { color: #fff; border-color: var(--azul); }
+
+/* Botones píldora */
+.pildora-deg, .pildora-lima { display: inline-block; padding: .75rem 1.4rem; border-radius: 999px; font-weight: 700; text-decoration: none; }
+.pildora-deg { background: var(--degradado); color: #fff; box-shadow: 0 10px 30px rgba(46,107,255,.35); }
+.pildora-lima, .enlaces a.pildora-lima { background: var(--lima); color: var(--noche); border-color: var(--lima); }
+.pildora-deg:hover, .pildora-lima:hover { filter: brightness(1.07); }
+
+/* Portada */
+.portada { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.25rem 2rem; display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; align-items: center; }
+.portada h1 { margin: 0 0 1rem; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; font-weight: 800; letter-spacing: -.035em; }
+.portada .bajada { color: var(--suave); font-size: 1.05rem; max-width: 34rem; }
+.portada .bajada b, .nota-fuerte { color: #fff; }
+.nota-fuerte { font-weight: 700; }
+.botones { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.25rem; }
+.mosaico { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.mosaico img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 22px; background: var(--tarjeta); border: 1px solid var(--borde); box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+
+/* Bloques */
+main.inicio { max-width: 1100px; }
+.bloque { margin: 3.5rem 0; }
+.bloque h2, .franja h2, .cierre h2 { font-size: clamp(1.5rem, 3.2vw, 2.2rem); line-height: 1.1; margin: 0 0 1rem; }
+.sub { color: var(--suave); max-width: 44rem; }
+.cristal { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 20px; padding: 1.1rem 1.2rem; }
+.cristal h3 { margin: .4rem 0 .35rem; font-size: 1.02rem; }
+.cristal p { margin: 0; color: var(--suave); font-size: .92rem; }
+.ico { font-size: 1.4rem; }
+.cuatro { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem; }
+
+.pasos-num { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem; }
+.pasos-num b { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--lima); color: var(--noche); font-weight: 800; }
+
+.equipo { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem; margin-top: 1rem; }
+.equipo article { display: flex; gap: .75rem; align-items: flex-start; }
+.equipo img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; flex: none; }
+.equipo h3 { margin-top: 0; }
+.ico-grande { width: 56px; height: 56px; flex: none; display: grid; place-items: center; font-size: 1.8rem; border-radius: 14px; background: var(--degradado); }
+
+.franja { margin: 3.5rem 0; padding: 2rem 1.75rem; border-radius: 28px; background: var(--degradado); box-shadow: 0 20px 60px rgba(46,107,255,.30); }
+.franja p { color: #EEF0FF; max-width: 44rem; }
+.franja .chico { margin-top: 1.25rem; }
+.franja .chico div { background: rgba(10,15,31,.25); border: 1px solid rgba(255,255,255,.25); border-radius: 16px; padding: .8rem 1rem; display: grid; gap: .2rem; }
+.franja s { color: rgba(255,255,255,.65); font-size: .85rem; }
+
+.dos { display: grid; grid-template-columns: 1.3fr 1fr; gap: 1.5rem; align-items: start; }
+.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.checks li { position: relative; padding-left: 2rem; color: var(--suave); }
+.checks li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 1.4rem; height: 1.4rem; display: grid; place-items: center; border-radius: 50%; background: var(--lima); color: var(--noche); font-weight: 800; font-size: .8rem; }
+.checks b { color: #fff; }
+.destacado { padding: 1.5rem; }
+.destacado .pildora-lima { margin-top: 1rem; }
+
+/* El producto dentro de la página */
+.flujo-arma { padding: 1.75rem; border-radius: 28px; background: rgba(255,255,255,.04); border: 1px solid var(--borde); scroll-margin-top: 1rem; }
+.titulo-paso { font-size: 1.15rem; margin: .5rem 0 .75rem; }
+
+.faq { display: grid; gap: .6rem; }
+.faq summary { cursor: pointer; font-weight: 700; }
+.faq details p { margin-top: .6rem; }
+.faq a { color: var(--lima); }
+
+.cierre { margin: 3.5rem 0 2rem; padding: 2.5rem 1.5rem; text-align: center; border-radius: 28px; background: radial-gradient(70% 120% at 50% 0%, rgba(139,92,246,.35), transparent 70%), var(--tarjeta); border: 1px solid var(--borde); }
+.cierre p { color: var(--suave); }
+.cierre .pildora-lima { margin-top: .5rem; }
+
+.pie { text-align: center; color: #8A93A8; font-size: .8rem; padding: 1.5rem 1.25rem 2.5rem; }
+
+@media (max-width: 860px) {
+  .portada, .dos { grid-template-columns: 1fr; }
+  .mosaico { max-width: 420px; }
+  .cuatro, .pasos-num, .equipo { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .cuatro, .pasos-num, .equipo { grid-template-columns: 1fr; }
+  .enlaces a:not(.pildora-lima) { display: none; }
+  .flujo-arma, .franja { padding: 1.25rem; }
+}
