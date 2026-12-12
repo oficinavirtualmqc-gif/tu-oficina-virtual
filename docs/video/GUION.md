@@ -13,7 +13,7 @@
 | **1:10–1:35**<br>Por dentro | Diagrama: Nala (Opus) → planificador (Sonnet) → salas (Haiku) → verificador por código → águila (Opus) → regreso a Nala. Luego: escribir un número de tarjeta en "Contacto" y ver que **se detiene** | "Nala orquesta con Opus, las salas construyen con Haiku y el águila verifica con Opus. Un verificador por código bloquea datos inventados. Y si alguien escribe una tarjeta, el botón de emergencia lo frena antes de llamar a la IA." |
 | **1:35–2:00**<br>Prueba viva y cierre | Nuestra oficina real de agentes (sin datos de clientes) → el MCP → Deska → el repositorio en GitHub. Texto final: **"Tu Oficina Virtual · Tú solo apruebas"** | "Esto nace de nuestra propia oficina de trece agentes, que ya opera una fundación y un negocio. Ahora cualquiera puede tener la suya. Otros agentes la usan por MCP. Tu Oficina Virtual: tú solo apruebas." |
 
-Voz: unas 230 palabras, lectura tranquila de 2 minutos. Si se pasa, recorta primero la frase del MCP.
+Voz: unas 180 palabras; leídas con calma caben en 2 minutos con pausas. Si se pasa, recorta primero la frase del MCP.
 
 ## Antes de grabar
 - [ ] Ensaya en voz alta con cronómetro: **2:00 como máximo**.
