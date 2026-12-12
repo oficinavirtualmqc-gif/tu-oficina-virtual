@@ -12,7 +12,7 @@ const propsRespuestas = Object.fromEntries(
 export const HERRAMIENTAS = [
   {
     name: "listar_perfiles",
-    description: "Lista los 7 tipos de negocio, sus salas (agentes) y las 6 preguntas que hay que contestar.",
+    description: "Lista los 8 tipos de negocio, sus salas (agentes) y las 6 preguntas que hay que contestar.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {

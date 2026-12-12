@@ -1,0 +1,10 @@
+# Configuración de Cloudflare Pages. No lleva secretos: la llave de API se guarda aparte
+# con `npx wrangler pages secret put ANTHROPIC_API_KEY --project-name tov-deskathon`.
+name = "tov-deskathon"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[kv_namespaces]]
+binding = "OFICINAS"
+id = "c1ce16ebee2840c4a4668c1c0630a40e"
