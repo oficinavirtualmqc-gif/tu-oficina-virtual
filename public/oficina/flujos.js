@@ -129,7 +129,7 @@ function tarjeta(t) {
   return null;
 }
 
-function mensaje(m) {
+function mensaje(m, { desplazar = true } = {}) {
   const quien = m.de ?? "nala";
   const li = el("li", { className: quien === "usuario" ? "yo" : "ellos" });
   if (quien !== "usuario" && FOTOS[quien]) {
@@ -139,7 +139,8 @@ function mensaje(m) {
   }
   li.append(el("div", { className: "burbuja" }, el("small", { textContent: NOMBRES[quien] ?? quien }), el("p", { textContent: m.foto ? `📷 ${m.texto}` : m.texto }), tarjeta(m.tarjeta)));
   $("#chat-mensajes").append(li);
-  li.scrollIntoView({ block: "nearest" });
+  // Solo durante la conversación: al abrir la oficina, la página se queda arriba.
+  if (desplazar) li.scrollIntoView({ block: "nearest" });
 }
 
 // Achica la foto en el navegador (máx. 1024 px, JPG): pesa menos y no se guarda en ningún lado.
@@ -225,8 +226,8 @@ window.addEventListener("oficina-cargada", ({ detail: { id, oficina } }) => {
     $("#cat-aprobar").onclick = (e) => accionCatalogo("aprobar", e.currentTarget);
     if (oficina.catalogo) pintarCatalogo(oficina.catalogo);
   }
-  for (const m of oficina.chat?.mensajes ?? []) mensaje(m);
-  if (!oficina.chat?.mensajes?.length) mensaje({ de: "nala", texto: "¡Hola! Soy Nala. Pídeme un video para tus redes o mándame la foto de un producto para Mercado Libre. Nada se publica sin tu «sí»." });
+  for (const m of oficina.chat?.mensajes ?? []) mensaje(m, { desplazar: false });
+  if (!oficina.chat?.mensajes?.length) mensaje({ de: "nala", texto: "¡Hola! Soy Nala. Pídeme un video para tus redes o mándame la foto de un producto para Mercado Libre. Nada se publica sin tu «sí»." }, { desplazar: false });
   $("#chat-form").onsubmit = enviarChat;
   $("#chat-foto").onchange = (e) => {
     const f = e.target.files[0];
