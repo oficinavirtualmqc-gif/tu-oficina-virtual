@@ -1,0 +1,85 @@
+{
+  "nota": "Plan de imágenes del video del Deskathon (sigue docs/video/GUION.md). Misma estructura que los JSON de video de Multimedia, SIN modo crayola: estilo realista de tutorial de producto digital. Primero se aprueba este plan; después se generan las imágenes y se arma el video. Sin música (regla de Arely).",
+  "formato": { "relacion": "16:9 horizontal (1920x1080)", "alternativa": "9:16 solo si se sube también a Reels", "fps": 30, "duracion_max_s": 120 },
+
+  "bloque_de_estilo": "Fotografía realista y limpia, estilo tutorial de producto digital (como un video de lanzamiento de una app): luz natural suave de ventana, profundidad de campo corta, tonos cálidos crema y durazno con acentos rosa mexicano (#f57ab4) y amarillo girasol (#fbc857), que son los colores de la interfaz. Encuadres de tutorial: plano medio de la presentadora mirando a cámara, acercamientos a manos con celular, pantallas nítidas y legibles. Ambiente mexicano contemporáneo y real, sin clichés. Nada de crayón, acuarela, caricatura ni 3D. No escribas texto, logotipos ni marcas en la imagen: los textos y las pantallas reales los pongo yo encima.",
+
+  "personaje": {
+    "nombre": "Laura",
+    "papel": "Presentadora visible del tutorial y, a la vez, la usuaria del ejemplo (perfil 'Coach que vende productos')",
+    "rasgos_fijos": "Mujer mexicana de 38 años, piel morena clara, cabello castaño oscuro ondulado a los hombros, sonrisa cálida, aretes pequeños dorados, blusa de lino color crema y un cárdigan rosa palo. Siempre la misma cara, peinado y ropa en todas las imágenes.",
+    "lugar": "Su pequeño estudio de bienestar en CDMX: mesa de madera clara, plantas, un estante con frascos de té de hierbas y un kit de bienestar, laptop cerrada y su celular.",
+    "regla": "Es un personaje ficticio generado: no se usa la cara de ninguna persona real ni de clientes."
+  },
+
+  "reglas": [
+    "Las pantallas del producto NO se generan con IA: se graban del producto real (https://tov-deskathon.pages.dev). El jurado califica 'no una maqueta'.",
+    "Las imágenes generadas solo sirven para el hook, el dolor, la presentadora y transiciones.",
+    "Datos del ejemplo ficticios: Vida Plena con Laura, WhatsApp 55 1234 5678.",
+    "Sin música. Voz en off con el texto del guion."
+  ],
+
+  "escenas": [
+    { "id": "01_hook", "t": "0:00-0:03", "dur": 3.0, "fuente": "generar",
+      "imagen": "Acercamiento a un celular sobre una mesa de noche, de madrugada, iluminado solo por la pantalla, que muestra muchas notificaciones apiladas (sin texto legible). Detrás, desenfocada, la mano de Laura que lo toma con cansancio.",
+      "encima": "Ráfaga de las 8 tarjetas de negocio reales de la página (captura) + texto grande '¿Todo lo haces tú?' + reloj 2:47 a. m.",
+      "voz": "¿Vendes cursos, productos o servicios… y todo lo haces tú?" },
+
+    { "id": "02_infoproductor_a", "t": "0:03-0:05", "dur": 2.0, "fuente": "generar",
+      "imagen": "Una infoproductora (mujer de 30 años, distinta de Laura) grabando un curso con su celular en tripié y un aro de luz, en una sala pequeña; expresión de cansancio.",
+      "encima": "Etiqueta 'Infoproductor'", "voz": "Grabas tu curso, contestas cada mensaje," },
+
+    { "id": "03_infoproductor_b", "t": "0:05-0:07", "dur": 2.0, "fuente": "generar",
+      "imagen": "La misma infoproductora frente a su laptop de noche, rodeada de tazas de café, contestando mensajes en el celular mientras la laptop muestra una página en blanco a medio armar.",
+      "encima": "Contador de lanzamiento que baja + 'las ventas no llegan'", "voz": "armas la página… y el lanzamiento se enfría." },
+
+    { "id": "04_avatares", "t": "0:07-0:10", "dur": 3.0, "fuente": "generar (7 imágenes, ~0.4 s cada una)",
+      "imagen": [
+        "Coach que vende productos: Laura empacando frascos de té en su estudio mientras revisa el celular.",
+        "Fundación o asociación: coordinadora de una fundación con carpetas y cajas de donativos.",
+        "Microemprendedor: emprendedor empacando pedidos en su cocina mientras contesta WhatsApp.",
+        "Consultorio o terapeuta: terapeuta en su consultorio marcando citas a mano en una agenda de papel.",
+        "Estética, spa o barbería: estilista con la agenda saturada y el celular sonando.",
+        "Escuela, academia o cursos: directora de una academia revisando una lista de pagos pendientes.",
+        "Restaurante, café o comida: dueña de un café cambiando el menú en un pizarrón mientras llegan pedidos."
+      ],
+      "encima": "El nombre exacto de cada tarjeta de la página; al final 'Laura · coach de bienestar'",
+      "voz": "Lo mismo viven coaches, fundaciones, consultorios, escuelas y restaurantes." },
+
+    { "id": "05_entrada", "t": "0:10-0:30", "dur": 20.0, "fuente": "generar 1 + grabación real",
+      "imagen": "Laura en su estudio, plano medio, mira a cámara con el celular en la mano, a punto de mostrar la pantalla (presentadora del tutorial).",
+      "grabacion": "Pantalla real del celular: abrir el enlace → 8 tarjetas → 'Coach que vende productos' → 6 respuestas → 'Armar mi oficina'. Laura aparece en un círculo en la esquina.",
+      "voz": "Tu Oficina Virtual. Eliges tu negocio entre ocho perfiles, contestas seis preguntas, como en una plática, y pulsas Armar mi oficina. Sin computadora y sin saber de tecnología." },
+
+    { "id": "06_agentes", "t": "0:30-0:50", "dur": 20.0, "fuente": "grabación real (acelerada x8)",
+      "grabacion": "Los personajes de la oficina pasan de 'trabajando' a 'entregado'; la bitácora muestra el rechazo real del águila y 'Oficina aprobada'. Etiqueta 'x8' visible.",
+      "imagen_apoyo": "Opcional: Laura mirando el celular con sorpresa mientras espera (generar).",
+      "voz": "Un equipo de agentes trabaja en paralelo. El águila revisa todo y lo que falla regresa a corregirse. Aquí rechazó [lo que muestre la bitácora]." },
+
+    { "id": "07_resultado", "t": "0:50-1:10", "dur": 20.0, "fuente": "grabación real + generar 1",
+      "grabacion": "'Ver mi oficina' → plan de la semana → asistente de WhatsApp → posts → catálogo (el kit de bienestar sin precio) → costo en IA.",
+      "imagen": "Laura sonriendo y relajada, escribiendo en el celular el precio del kit de bienestar, con el kit real sobre la mesa.",
+      "voz": "En cuatro minutos tiene su plan de la semana, su asistente de WhatsApp, sus posts y su catálogo. Donde no dio precio, no se inventa: ella lo pone antes de publicar. Y ve cuánto costó." },
+
+    { "id": "08_por_dentro", "t": "1:10-1:35", "dur": 25.0, "fuente": "diagrama animado (HTML) + grabación real",
+      "diagrama": "Nala (Opus) → planificador (Sonnet) → salas (Haiku) → verificador por código → águila (Opus) → regreso a Nala, con los personajes reales de la oficina.",
+      "grabacion": "Escribir un número de tarjeta en 'Contacto' y ver que se detiene (botón de emergencia).",
+      "voz": "Nala orquesta con Opus, las salas construyen con Haiku y el águila verifica con Opus. Un verificador por código bloquea datos inventados. Y si alguien escribe una tarjeta, el botón de emergencia lo frena antes de llamar a la IA." },
+
+    { "id": "09_deska", "t": "1:35-1:50", "dur": 15.0, "fuente": "grabación real",
+      "grabacion": "El panel en el lienzo de Deska armando una oficina; luego un agente en una tarea usa armar_oficina por MCP.",
+      "voz": "Y funciona dentro de Deska: como panel en tu lienzo, y como acciones que cualquier agente puede usar por MCP." },
+
+    { "id": "10_cierre", "t": "1:50-2:00", "dur": 10.0, "fuente": "generar 1 + captura",
+      "imagen": "Laura de día, tranquila, tomando un té en su estudio con el celular boca abajo sobre la mesa; luz cálida de mañana. Contraste directo con la escena 01.",
+      "encima": "Captura del repositorio en GitHub + 'Tu Oficina Virtual · Tú solo apruebas' + https://tov-deskathon.pages.dev",
+      "voz": "Nace de nuestra propia oficina de trece agentes. Ahora cualquiera puede tener la suya. Tú solo apruebas." }
+  ],
+
+  "resumen": {
+    "imagenes_a_generar": 14,
+    "detalle": "01, 02, 03, 7 avatares (04), 05, 07, 10, y la opcional de 06",
+    "grabaciones_reales": "05, 06, 07, 08, 09 (pantalla del producto y de Deska)",
+    "costo": "[POR CONFIRMAR] según la herramienta de imágenes que elija Arely"
+  }
+}

@@ -85,6 +85,9 @@ function elegirPerfil(id) {
   $("#formulario").querySelector("input, textarea")?.focus();
 }
 
+let respuestasEnviadas = null;
+let inicioArmado = null;
+
 // ---------- Paso 2: preguntas ----------
 // Sugerencias por perfil: se tocan para agregarlas, y la persona puede escribir lo suyo.
 const SUGERENCIAS = {
@@ -306,40 +309,87 @@ function procesarPaso(e) {
   if (e.texto) anotar(e.texto);
 }
 
+// Pantalla final: celebra, resume lo entregado y lleva a la oficina.
+function crear(tag, props = {}, ...hijos) {
+  const e = Object.assign(document.createElement(tag), props);
+  e.append(...hijos.filter(Boolean));
+  return e;
+}
+
 function procesarFin(f) {
   mostrar("fin");
-  const titulo = $("#fin-titulo");
-  const motivo = $("#fin-motivo");
-  const costo = $("#fin-costo");
-  const enlace = $("#fin-enlace");
-  enlace.innerHTML = "";
+  const vaciar = (id) => { const e = $(id); e.replaceChildren(); return e; };
+  const cabeza = $("#fin-cabeza"), titulo = $("#fin-titulo"), motivo = $("#fin-motivo"), icono = $("#fin-icono");
+  const cifras = vaciar("#fin-cifras"), equipo = vaciar("#fin-equipo"), siguiente = vaciar("#fin-siguiente"), enlace = vaciar("#fin-enlace");
+  $("#fin-costo").textContent = "";
+  const negocio = respuestasEnviadas?.negocio;
 
   if (f.estado === "lista") {
-    titulo.textContent = "Tu oficina está lista";
+    cabeza.className = "fin-cabeza ok";
+    icono.textContent = "🎉";
+    titulo.textContent = negocio ? `¡Listo! La oficina de ${negocio} ya está armada` : "¡Listo! Tu oficina ya está armada";
     motivo.textContent = f.reutilizada
-      ? "Esta oficina ya estaba armada con las mismas respuestas: no se volvió a gastar."
-      : "Cada sala ya trabajó. Nada se envió ni se publicó en tu nombre: todo es borrador para que lo apruebes.";
+      ? "Ya la habíamos armado con estas mismas respuestas, así que te la entregamos sin volver a gastar."
+      : "Tu equipo trabajó, el águila revisó cada sala y todo quedó como borrador: nada se envió ni se publicó en tu nombre.";
+
+    const salas = f.salas ?? [];
+    const segundos = inicioArmado ? Math.round((Date.now() - inicioArmado) / 1000) : null;
     const usd = f.costo?.costoUsd;
-    costo.textContent = typeof usd === "number" ? `Costo en IA de tu oficina: $${usd.toFixed(2)} USD` : "";
+    const cifra = (valor, texto) => crear("div", { className: "cifra" }, crear("strong", { textContent: valor }), crear("span", { textContent: texto }));
+    if (salas.length) cifras.append(cifra(String(salas.length), salas.length === 1 ? "sala entregada" : "salas entregadas"));
+    if (f.vueltas) cifras.append(cifra(String(f.vueltas), f.vueltas === 1 ? "revisión del águila" : "revisiones del águila"));
+    if (segundos && !f.reutilizada) cifras.append(cifra(segundos >= 60 ? `${Math.floor(segundos / 60)} min ${segundos % 60} s` : `${segundos} s`, "de trabajo"));
+    if (typeof usd === "number") cifras.append(cifra(`$${usd.toFixed(2)}`, "costo en IA (USD)"));
+
+    // Quién trabajó: un personaje por sala, más el águila que aprobó.
+    if (salas.length) {
+      equipo.append(crear("h4", { textContent: "Esto te entregó tu equipo" }));
+      const lista = crear("ul", { className: "fin-salas" });
+      for (const s of [...salas, { nombre: "Revisó y aprobó todo", tipo: "verificador" }]) {
+        const p = PERSONAJES.find((x) => x.tipo === s.tipo);
+        const img = crear("img", { src: `personajes/${p?.imagen ?? "nala.png"}`, alt: "", loading: "lazy" });
+        img.onerror = () => img.replaceWith(crear("span", { className: "sin-foto", textContent: (p?.nombre ?? "?")[0] }));
+        lista.append(crear("li", {}, img, crear("div", {}, crear("strong", { textContent: s.nombre }), crear("small", { textContent: p ? `${p.nombre} · ${p.papel}` : "" }))));
+      }
+      equipo.append(lista);
+    }
+
+    siguiente.append(
+      crear("h4", { textContent: "Lo que sigue" }),
+      crear("ol", {},
+        crear("li", { textContent: "Revisa cada sala y copia lo que te guste." }),
+        crear("li", { textContent: "Completa lo marcado [POR CONFIRMAR]: son datos que no nos diste." }),
+        crear("li", { textContent: "Pon los precios de tu catálogo y pide un video o una ficha de Mercado Libre por chat." }),
+      ),
+    );
+
     if (f.id) {
-      const a = document.createElement("a");
-      a.href = `oficina/?id=${encodeURIComponent(f.id)}`;
-      a.textContent = "Ver mi oficina";
-      enlace.appendChild(a);
+      enlace.append(
+        crear("a", { className: "boton-principal", href: `oficina/?id=${encodeURIComponent(f.id)}`, textContent: "Ver mi oficina →" }),
+        crear("p", { className: "ayuda", textContent: "Guarda este enlace: tu oficina estará disponible 7 días." }),
+      );
     }
   } else {
-    titulo.textContent = f.estado === "detenida" ? "Oficina detenida" : "No se pudo armar";
-    motivo.textContent = f.motivo || "Algo no salió bien. Intenta de nuevo en un momento.";
-    costo.textContent = "";
-    if (Array.isArray(f.errores) && f.errores.length) {
-      const ul = document.createElement("ul");
-      for (const err of f.errores) {
-        const li = document.createElement("li");
-        li.textContent = err;
-        ul.appendChild(li);
-      }
-      enlace.appendChild(ul);
+    // Llegar al tope diario no es una falla de seguridad: se explica aparte y con calma.
+    if (f.origen === "tope") {
+      cabeza.className = "fin-cabeza aviso-tope";
+      icono.textContent = "⏳";
+      titulo.textContent = "Llegaste al límite de hoy para este tipo de negocio";
+      motivo.textContent = f.motivo || "Vuelve mañana para armar más.";
+      siguiente.append(crear("p", { className: "ayuda", textContent: "Cada oficina usa IA real, así que ponemos un límite diario para cuidar el gasto. Las oficinas que ya armaste siguen disponibles 7 días con su enlace." }));
+      armando = false;
+      $("#armar").disabled = false;
+      return;
     }
+    const detenida = f.estado === "detenida" || f.estado === "invalida";
+    cabeza.className = "fin-cabeza alerta";
+    icono.textContent = detenida ? "⛔" : "⚠️";
+    titulo.textContent = f.estado === "invalida" ? "Faltan datos para armar tu oficina" : detenida ? "Tu oficina se detuvo por seguridad" : "No se pudo armar tu oficina";
+    motivo.textContent = f.motivo || (f.estado === "invalida" ? "Revisa tus respuestas:" : "Algo no salió bien. Intenta de nuevo en un momento.");
+    if (Array.isArray(f.errores) && f.errores.length) {
+      enlace.append(crear("ul", { className: "fin-errores" }, ...f.errores.map((e) => crear("li", { textContent: e }))));
+    }
+    siguiente.append(crear("p", { className: "ayuda", textContent: detenida ? "No se gastó de más: el sistema se frena antes de seguir cuando algo no está bien. Puedes corregir tus respuestas y volver a intentarlo." : "Tus respuestas siguen guardadas en el formulario." }));
   }
   armando = false;
   $("#armar").disabled = false;
@@ -401,6 +451,7 @@ $("#formulario").addEventListener("submit", (ev) => {
   if (armando) return;
   const respuestas = leerRespuestas();
   const error = validar(respuestas);
+  respuestasEnviadas = respuestas;
   const err = $("#error-formulario");
   if (error) {
     err.textContent = error;
@@ -409,6 +460,7 @@ $("#formulario").addEventListener("submit", (ev) => {
   }
   err.hidden = true;
   armando = true;
+  inicioArmado = Date.now();
   $("#armar").disabled = true;
   pintarPersonajes();
   mostrar("trabajo");

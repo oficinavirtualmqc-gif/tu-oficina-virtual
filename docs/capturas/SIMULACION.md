@@ -1,6 +1,6 @@
 # Simulación del ecosistema
 
-Fecha: 2026-12-11 · IA simulada (sin costo) · `npm run simular`
+Fecha: 2026-12-12 · IA simulada (sin costo) · `npm run simular`
 
 **172 de 173 revisiones pasan.**
 

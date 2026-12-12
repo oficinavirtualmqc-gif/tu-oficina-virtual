@@ -23,7 +23,7 @@ export async function onRequestPost({ request, env }) {
   (async () => {
     try {
       const r = await armarYGuardar(env, cuerpo.perfil, cuerpo.respuestas, { alEvento: (e) => enviar("paso", e), visitante: await visitanteDe(request) });
-      await enviar("fin", { id: r.id, estado: r.estado, motivo: r.motivo, errores: r.errores, costo: r.costo, reutilizada: r.reutilizada ?? false });
+      await enviar("fin", { id: r.id, estado: r.estado, motivo: r.motivo, errores: r.errores, costo: r.costo, reutilizada: r.reutilizada ?? false, origen: r.origen, vueltas: r.vueltas, salas: r.salas?.map(({ nombre, tipo }) => ({ nombre, tipo })) });
     } catch (e) {
       await enviar("fin", { estado: "error", motivo: "Algo falló de nuestro lado. Intenta de nuevo en un momento." });
       console.error(e);

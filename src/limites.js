@@ -27,21 +27,22 @@ async function leerNumero(env, clave) {
 }
 
 /** ¿Puede este visitante gastar otra vez? Se revisa ANTES de llamar a la IA. */
-export async function revisarCupo(env, visitante = "anonimo", tipo = "oficina") {
+// `grupo` separa el conteo, por ejemplo por tipo de negocio: 5 oficinas de cada perfil al día.
+export async function revisarCupo(env, visitante = "anonimo", tipo = "oficina", grupo = "") {
   const topeMes = Number(env.TOPE_MENSUAL_USD) || LIMITES.topeUsdMensual;
   if ((await leerNumero(env, `uso:mes:${mes()}`)) >= topeMes) {
     return { ok: false, motivo: "Llegamos al tope de gasto de este mes. Vuelve a intentarlo el próximo mes o escríbenos." };
   }
-  const usados = await leerNumero(env, `uso:${tipo}:${visitante}:${hoy()}`);
+  const usados = await leerNumero(env, `uso:${tipo}:${visitante}:${grupo ? grupo + ":" : ""}${hoy()}`);
   if (usados >= limiteDe(env, tipo)) {
-    return { ok: false, motivo: tipo === "oficina" ? "Ya armaste el máximo de oficinas de hoy. Vuelve mañana." : "Ya usaste el máximo de mensajes con IA de hoy. Vuelve mañana." };
+    return { ok: false, motivo: tipo === "oficina" ? `Ya armaste ${limiteDe(env, tipo)} oficinas de este tipo de negocio hoy. Prueba con otro tipo o vuelve mañana.` : "Ya usaste el máximo de mensajes con IA de hoy. Vuelve mañana." };
   }
   return { ok: true };
 }
 
 /** Suma un uso del visitante y el costo al total del mes. */
-export async function registrarUso(env, visitante = "anonimo", tipo = "oficina", costoUsd = 0) {
-  const claveDia = `uso:${tipo}:${visitante}:${hoy()}`;
+export async function registrarUso(env, visitante = "anonimo", tipo = "oficina", costoUsd = 0, grupo = "") {
+  const claveDia = `uso:${tipo}:${visitante}:${grupo ? grupo + ":" : ""}${hoy()}`;
   await env.OFICINAS.put(claveDia, String((await leerNumero(env, claveDia)) + 1), { expirationTtl: DOS_DIAS });
   if (costoUsd > 0) {
     const claveMes = `uso:mes:${mes()}`;

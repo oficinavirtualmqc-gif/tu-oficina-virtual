@@ -109,3 +109,34 @@
 /* Botón secundario como en la landing: píldora lima con letra noche. */
 .boton-sec { background: var(--lima); color: var(--noche); border-color: var(--lima); border-radius: 999px; font-weight: 700; }
 .boton-sec:hover { filter: brightness(1.05); }
+
+/* ---- Vista de la oficina, más clara ---- */
+.portada-oficina { text-align: center; padding: 1.6rem 1rem 1.2rem; border-radius: 20px; margin-bottom: 1rem; border: 1px solid var(--borde); background: radial-gradient(120% 140% at 50% 0%, rgba(139,92,246,.28), rgba(46,107,255,.10) 55%, transparent); }
+.portada-oficina h1 { margin: .4rem 0 .3rem; font-size: clamp(1.5rem, 5vw, 2.3rem); line-height: 1.15; }
+.portada-oficina #subtitulo { color: var(--suave); margin: 0; }
+.etiqueta { display: inline-block; margin: 0; padding: .25rem .75rem; border-radius: 999px; font-size: .8rem; font-weight: 700; border: 1px solid var(--borde); }
+.etiqueta.ok { color: var(--noche); background: var(--lima); border-color: var(--lima); }
+.etiqueta.alerta { color: #fff; background: #e5484d; border-color: #e5484d; }
+.equipo { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.equipo a { display: grid; justify-items: center; gap: .2rem; color: var(--suave); text-decoration: none; font-size: .75rem; }
+.equipo img, .equipo .sin-foto { width: 54px; height: 54px; border-radius: 16px; object-fit: cover; border: 2px solid var(--borde); background: var(--hundido); display: grid; place-items: center; font-weight: 700; transition: transform .15s; }
+.equipo a:hover img, .equipo a:focus-visible img { transform: translateY(-3px); border-color: var(--lima); }
+.salas { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; }
+.sala { scroll-margin-top: 4.5rem; padding: 0; overflow: hidden; }
+.sala-cabeza { margin: 0; padding: .85rem 1rem; background: linear-gradient(90deg, rgba(46,107,255,.16), rgba(139,92,246,.10)); border-bottom: 1px solid var(--borde); }
+.sala-cabeza img, .sala-cabeza .sin-foto { width: 52px; height: 52px; border-radius: 14px; flex: none; display: grid; place-items: center; font-weight: 700; }
+.sala-nombre { flex: 1; min-width: 0; }
+.insignia { flex: none; font-size: .75rem; font-weight: 700; padding: .25rem .6rem; border-radius: 999px; white-space: nowrap; }
+.insignia.ok { background: rgba(74,222,128,.15); color: var(--verde); }
+.insignia.revisar { background: rgba(250,204,21,.15); color: #FACC15; }
+.insignia.falta { background: rgba(229,72,77,.15); color: #ff7b7f; }
+.sala > .entregable, .sala > .pendientes { margin: 0 1rem; }
+.sala > :last-child { margin-bottom: 1rem; }
+.entregable { border-top: 1px solid var(--borde); padding: .2rem 0 .4rem; }
+.sala-cabeza + .entregable { border-top: 0; }
+.entregable summary { cursor: pointer; font-weight: 700; padding: .55rem 0; list-style-position: inside; }
+.entregable summary:hover { color: var(--acento); }
+.entregable pre { max-height: 22rem; overflow: auto; line-height: 1.5; }
+.entregable mark { background: rgba(250,204,21,.22); color: #FACC15; border-radius: 4px; padding: 0 .2rem; font-weight: 700; }
+.copiar { margin-top: .5rem; padding: .45rem .9rem; border-radius: 999px; border: 1px solid var(--borde); background: var(--tarjeta); color: var(--texto); font: inherit; font-size: .85rem; cursor: pointer; }
+.copiar:hover { border-color: var(--acento); }

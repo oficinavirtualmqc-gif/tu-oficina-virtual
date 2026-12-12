@@ -53,23 +53,38 @@ function bajar(blob, nombre) {
   }, 1000);
 }
 
-function pintarSala(sala, resultado) {
-  const [nombre, imagen] = PERSONAJES[sala.tipo] ?? [sala.tipo, ""];
-  const foto = el("img", { src: `../personajes/${imagen}`, alt: nombre });
-  foto.onerror = () => foto.remove();
-  const caja = el("article", { className: "sala" }, el("div", { className: "sala-cabeza" }, foto, el("div", {}, el("h3", { textContent: sala.nombre }), el("small", { textContent: `Lo hizo ${nombre}` }))));
-
-  for (const e of resultado?.entregables ?? []) {
-    const bloque = el("div", { className: "entregable" }, el("h4", { textContent: e.titulo }));
-    if (esSvg(e.contenido)) {
-      bloque.append(imagenSvg(e.contenido), el("button", { type: "button", textContent: "Descargar PNG", onclick: () => descargarPng(e.contenido, e.titulo.replace(/\W+/g, "-")) }));
-    } else {
-      bloque.append(el("pre", { textContent: e.contenido }));
-      bloque.append(el("button", { type: "button", textContent: "Copiar", onclick: (ev) => navigator.clipboard?.writeText(e.contenido).then(() => (ev.target.textContent = "Copiado")) }));
-    }
-    caja.append(bloque);
+// Texto con [POR CONFIRMAR] resaltado (con nodos de texto, nunca innerHTML).
+function textoConMarcas(texto) {
+  const pre = el("pre");
+  for (const parte of texto.split(/(\[POR CONFIRMAR\])/)) {
+    pre.append(parte === "[POR CONFIRMAR]" ? el("mark", { textContent: parte }) : document.createTextNode(parte));
   }
+  return pre;
+}
+
+function pintarSala(sala, resultado, i) {
+  const [nombre, imagen] = PERSONAJES[sala.tipo] ?? [sala.tipo, ""];
+  const foto = el("img", { src: `../personajes/${imagen}`, alt: "" });
+  foto.onerror = () => foto.replaceWith(el("span", { className: "sin-foto", textContent: nombre[0] }));
+  const entregables = resultado?.entregables ?? [];
   const pendientes = resultado?.pendientes ?? [];
+  const porConfirmar = entregables.reduce((n, e) => n + (esSvg(e.contenido) ? 0 : (e.contenido.match(/\[POR CONFIRMAR\]/g) ?? []).length), 0);
+  const estado = !resultado ? ["falta", "Sin entrega"] : porConfirmar || pendientes.length ? ["revisar", `${porConfirmar + pendientes.length} por completar`] : ["ok", "Listo ✓"];
+
+  const caja = el("article", { className: "sala", id: `sala-${sala.id}` },
+    el("div", { className: "sala-cabeza" }, foto,
+      el("div", { className: "sala-nombre" }, el("h3", { textContent: sala.nombre }), el("small", { textContent: `${nombre} · ${entregables.length} ${entregables.length === 1 ? "entrega" : "entregas"}` })),
+      el("span", { className: `insignia ${estado[0]}`, textContent: estado[1] })));
+
+  entregables.forEach((e, j) => {
+    const det = el("details", { className: "entregable", open: i === 0 && j === 0 || esSvg(e.contenido) }, el("summary", { textContent: e.titulo }));
+    if (esSvg(e.contenido)) {
+      det.append(imagenSvg(e.contenido), el("button", { type: "button", className: "boton-sec", textContent: "⬇ Descargar PNG", onclick: () => descargarPng(e.contenido, e.titulo.replace(/\W+/g, "-")) }));
+    } else {
+      det.append(textoConMarcas(e.contenido), el("button", { type: "button", className: "copiar", textContent: "📋 Copiar", onclick: (ev) => navigator.clipboard?.writeText(e.contenido).then(() => (ev.target.textContent = "✓ Copiado")) }));
+    }
+    caja.append(det);
+  });
   if (pendientes.length) caja.append(el("p", { className: "pendientes", textContent: "Falta que nos digas: " + pendientes.join(" · ") }));
   if (!resultado) caja.append(el("p", { className: "pendientes", textContent: "Esta sala no entregó nada." }));
   return caja;
@@ -104,8 +119,18 @@ async function cargar() {
   }
   const o = await r.json();
 
-  $("#titulo").textContent = o.estado === "lista" ? "Tu oficina está lista" : "Tu oficina se detuvo";
-  $("#subtitulo").textContent = o.perfil ?? "";
+  $("#titulo").textContent = o.negocio ? `La oficina de ${o.negocio}` : o.estado === "lista" ? "Tu oficina está lista" : "Tu oficina se detuvo";
+  $("#subtitulo").textContent = [o.perfil, o.estado === "lista" ? "revisada y aprobada por el águila" : ""].filter(Boolean).join(" · ");
+  $("#estado").textContent = o.estado === "lista" ? "✓ Oficina lista" : "⛔ Oficina detenida";
+  $("#estado").classList.add(o.estado === "lista" ? "ok" : "alerta");
+  document.title = `${o.negocio ?? "Mi oficina"} · Tu Oficina Virtual`;
+  // Fila del equipo: cada personaje lleva a su sala.
+  for (const s of o.salas ?? []) {
+    const [nombre, imagen] = PERSONAJES[s.tipo] ?? [s.tipo, ""];
+    const img = el("img", { src: `../personajes/${imagen}`, alt: "" });
+    img.onerror = () => img.replaceWith(el("span", { className: "sin-foto", textContent: nombre[0] }));
+    $("#equipo").append(el("li", {}, el("a", { href: `#sala-${s.id}`, title: `${nombre}: ${s.nombre}` }, img, el("span", { textContent: nombre }))));
+  }
   if (o.estado !== "lista") {
     error.textContent = o.motivo ?? "Se detuvo por seguridad.";
     error.hidden = false;
@@ -117,7 +142,7 @@ async function cargar() {
   $("#resumen").hidden = false;
 
   const cont = $("#salas");
-  for (const s of o.salas ?? []) cont.append(pintarSala(s, o.resultados?.[s.id]));
+  (o.salas ?? []).forEach((s, i) => cont.append(pintarSala(s, o.resultados?.[s.id], i)));
 
   if (o.estado === "lista") {
     const b = $("#kit");

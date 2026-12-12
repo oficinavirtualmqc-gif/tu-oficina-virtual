@@ -56,7 +56,9 @@ test("4. tope por visitante al día y tope mensual", async () => {
   assert.equal((await armar("B")).estado, "lista");
   const tercera = await armar("C");
   assert.equal(tercera.estado, "detenida");
-  assert.match(tercera.motivo, /máximo de oficinas/);
+  assert.match(tercera.motivo, /oficinas de este tipo de negocio/);
+  const otroTipo = await armarYGuardar(env, "coach", { ...RESPUESTAS, negocio: "E" }, { cliente: crearSimulador(), visitante: "v1" });
+  assert.equal(otroTipo.estado, "lista", "el tope es por tipo de negocio: otro perfil sí puede");
   assert.equal((await armar("A")).reutilizada, true, "una oficina ya armada se entrega aunque se llegue al tope");
   const otro = await armarYGuardar(env, "micro", { ...RESPUESTAS, negocio: "D" }, { cliente: crearSimulador(), visitante: "v2" });
   assert.equal(otro.estado, "lista", "otro visitante sí puede");

@@ -33,7 +33,9 @@ export async function armarYGuardar(env, perfilId, respuestas, { alEvento, clien
   }
 
   // Topes por visitante al día y mensual: se revisan antes de gastar (una oficina reutilizada no cuenta).
-  const cupo = await revisarCupo(env, visitante, "oficina");
+  // Con la IA simulada (servidor local) no hay gasto, así que no se cuenta contra el tope.
+  const simulada = typeof env.CLIENTE_SIMULADO === "object" && !!env.CLIENTE_SIMULADO;
+  const cupo = simulada ? { ok: true } : await revisarCupo(env, visitante, "oficina", perfilId);
   if (!cupo.ok) {
     alEvento?.({ quien: "emergencia", fase: "alto", texto: cupo.motivo, origen: "tope" });
     return { id, estado: "detenida", motivo: cupo.motivo, origen: "tope" };
@@ -46,7 +48,7 @@ export async function armarYGuardar(env, perfilId, respuestas, { alEvento, clien
     env,
     alEvento,
   });
-  await registrarUso(env, visitante, "oficina", resultado.costo?.costoUsd ?? 0);
+  if (!simulada) await registrarUso(env, visitante, "oficina", resultado.costo?.costoUsd ?? 0, perfilId);
   if (resultado.estado !== "invalida") {
     await env.OFICINAS.put(id, JSON.stringify({ ...resultado, respuestas, creada: new Date().toISOString() }), { expirationTtl: SIETE_DIAS });
   }
