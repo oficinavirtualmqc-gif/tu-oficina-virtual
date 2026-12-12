@@ -21,7 +21,7 @@
 | **1:35–1:50**<br>Dentro de Deska | **El panel en el lienzo de Deska:** elegir un negocio y pulsar "Armar mi oficina" (se ven los pasos). Luego, en una tarea de Deska, un agente pide *"arma una oficina para una estética"* y usa `armar_oficina` por MCP | "Y funciona dentro de Deska: como panel en tu lienzo, y como acciones que cualquier agente puede usar por MCP." |
 | **1:50–2:00**<br>Prueba viva y cierre | Nuestra oficina real de agentes (sin datos de clientes) → el repositorio en GitHub. Texto final: **"Tu Oficina Virtual · Tú solo apruebas"** | "Nace de nuestra propia oficina de trece agentes. Ahora cualquiera puede tener la suya. Tú solo apruebas." |
 
-Voz: unas 180 palabras; leídas con calma caben en 2 minutos con pausas. Si se pasa, recorta primero la toma de la oficina real, nunca la de Deska: vale hasta 10 puntos extra.
+Voz: unas 205 palabras. El inicio va rápido a propósito (hook y dolor, unas 3 palabras por segundo); el resto, con calma. Si se pasa, recorta primero la toma de la oficina real, nunca la de Deska: vale hasta 10 puntos extra.
 
 ## Antes de grabar
 - [ ] Ensaya en voz alta con cronómetro: **2:00 como máximo**.
