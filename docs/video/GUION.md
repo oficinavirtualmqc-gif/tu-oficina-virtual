@@ -21,7 +21,7 @@ Voz: unas 180 palabras; leídas con calma caben en 2 minutos con pausas. Si se p
 - [ ] Graba la pantalla del celular (o la computadora en tamaño celular) **de corrido**, desde abrir el enlace hasta ver la oficina.
 - [ ] Usa un nombre de negocio nuevo para que la oficina se arme de verdad: con las mismas respuestas se reutiliza la ya armada y no se ve a los agentes trabajar.
 - [ ] Al acelerar la espera, deja visible la etiqueta "x8".
-- [ ] **Toma de Deska (vale hasta 10 puntos):** carga el panel (Ctrl+Shift+E → Community → Build a panel → Load a folder → `deska-panel`) y grábalo en el lienzo. Para el MCP, en una tarea con Claude Code corre el comando del README y graba al agente usando `armar_oficina`.
+- [ ] **Toma de Deska (vale hasta 10 puntos):** carga el panel (Marketplace → Yours → My panels → Create a panel → Load a folder → `deska-panel`) y grábalo en el lienzo. Para el MCP, en una tarea con Claude Code corre el comando del README y graba al agente usando `armar_oficina`.
 - [ ] La toma de tu oficina real: sin nombres, teléfonos ni precios de clientes.
 - [ ] Cada oficina real cuesta unos 0.60 USD en IA: no hagas más tomas de las necesarias.
 

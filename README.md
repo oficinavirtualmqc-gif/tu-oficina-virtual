@@ -121,17 +121,19 @@ El panel está en `deska-panel/`: el mismo formulario de 8 perfiles y 6 pregunta
 
 Para instalarlo:
 1. Descarga este repositorio (o clónalo) en tu computadora.
-2. En Deska abre la biblioteca de paneles (**Ctrl/Cmd + Shift + E**) → **Community** → **Build a panel** → **Load a folder**.
+2. En Deska abre el **Marketplace** → **Yours** → **My panels** → **Create a panel** (la pantalla *Build a panel*) y elige **Load a folder**.
 3. Elige la carpeta `deska-panel`. Deska revisa el paquete y muestra lo que haya que corregir en **What to fix**.
-4. Agrega el panel al lienzo, elige tu negocio, contesta las preguntas y pulsa **"Armar mi oficina"**. Al terminar, el panel te da el enlace de tu oficina y su costo en IA.
+4. Agrégalo al lienzo (también aparece al buscarlo en el menú **New**, Ctrl/Cmd + Shift + E), elige tu negocio, contesta las preguntas y pulsa **"Armar mi oficina"**. Al terminar, el panel te da el enlace de tu oficina y su costo en IA.
 
 ### 2. Para que otros agentes de Deska usen sus acciones (MCP)
 
-Cualquier agente que hable MCP puede armar y leer oficinas. Por ejemplo, en una tarea de Deska con Claude Code:
+Cualquier agente que hable MCP puede armar y leer oficinas. Para Claude Code (el agente de las tareas de Deska), en una terminal:
 
 ```bash
-claude mcp add --transport http tu-oficina-virtual https://tov-deskathon.pages.dev/mcp
+claude mcp add --scope user --transport http tu-oficina-virtual https://tov-deskathon.pages.dev/mcp
 ```
+
+`--scope user` lo deja disponible en todas las carpetas; sin él solo queda en la carpeta donde se corre. Comprueba con `claude mcp list`: debe decir **Connected**. El servidor también aparece en Deska, en **Marketplace → Yours → Installed MCP**, porque Deska lee la configuración de cada agente. Es remoto y no pide llave.
 
 Después basta con pedirle: *"Arma una oficina para una estética en Puebla que se llama Brillo"*. El agente usa `listar_perfiles`, `armar_oficina` y `ver_oficina`.
 
