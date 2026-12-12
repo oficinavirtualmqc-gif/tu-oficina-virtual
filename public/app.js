@@ -80,11 +80,74 @@ function elegirPerfil(id) {
   for (const b of document.querySelectorAll(".perfil")) {
     b.classList.toggle("elegido", b.dataset.id === id);
   }
+  pintarSugerencias(id);
   mostrar("preguntas");
   $("#formulario").querySelector("input, textarea")?.focus();
 }
 
 // ---------- Paso 2: preguntas ----------
+// Sugerencias por perfil: se tocan para agregarlas, y la persona puede escribir lo suyo.
+const SUGERENCIAS = {
+  oferta: {
+    coach: ["Sesiones 1 a 1", "Programa de 8 semanas", "Libro o cuaderno de trabajo", "Taller en línea"],
+    infoproductor: ["Curso en línea", "Ebook", "Membresía mensual", "Mentoría grupal"],
+    fundacion: ["Talleres para la comunidad", "Becas", "Despensas", "Voluntariado"],
+    micro: ["Productos hechos a mano", "Venta por mayoreo", "Envíos a domicilio", "Pedidos por WhatsApp"],
+    consultorio: ["Consulta individual", "Terapia de pareja", "Sesión en línea", "Valoración inicial"],
+    estetica: ["Corte de cabello", "Manicure y pedicure", "Faciales", "Paquetes para novias"],
+    escuela: ["Clases de inglés", "Regularización", "Cursos de verano", "Clases en línea"],
+    restaurante: ["Desayunos", "Comida corrida", "Pedidos para llevar", "Eventos y banquetes"],
+  },
+  clientes: {
+    coach: ["Mujeres emprendedoras", "Profesionistas", "Personas que quieren cambiar de hábitos"],
+    infoproductor: ["Principiantes", "Emprendedores", "Estudiantes", "Profesionistas"],
+    fundacion: ["Niñas y niños", "Mujeres", "Personas adultas mayores", "Familias de la comunidad"],
+    micro: ["Familias", "Tiendas y negocios", "Clientes por mayoreo", "Turistas"],
+    consultorio: ["Adultos", "Adolescentes", "Parejas", "Familias"],
+    estetica: ["Mujeres", "Hombres", "Novias", "Clientes de la colonia"],
+    escuela: ["Niñas y niños", "Adolescentes", "Adultos", "Madres y padres de familia"],
+    restaurante: ["Oficinistas de la zona", "Familias", "Estudiantes", "Turistas"],
+  },
+  ciudad: ["Ciudad de México", "Guadalajara", "Monterrey", "Puebla", "Querétaro", "Mérida", "Oaxaca", "León", "Toluca", "Tijuana"],
+};
+
+// Tipos de contacto: cada uno acepta solo su formato.
+const CONTACTOS = {
+  whatsapp: { nombre: "WhatsApp", tipo: "tel", modo: "tel", ejemplo: "55 1234 5678", ayuda: "10 dígitos, con o sin espacios", valido: (v) => /^\+?(52\s?)?\d{10}$/.test(v.replace(/[\s()-]/g, "")) },
+  correo: { nombre: "Correo", tipo: "email", modo: "email", ejemplo: "hola@minegocio.com", ayuda: "Un correo válido", valido: (v) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v) },
+  instagram: { nombre: "Instagram", tipo: "text", modo: "text", ejemplo: "@minegocio", ayuda: "Tu usuario, con o sin @", valido: (v) => /^@?[a-z0-9._]{2,30}$/i.test(v) },
+  facebook: { nombre: "Facebook", tipo: "text", modo: "text", ejemplo: "Mi Negocio", ayuda: "El nombre de tu página", valido: (v) => v.length >= 2 },
+  web: { nombre: "Página web", tipo: "url", modo: "url", ejemplo: "https://minegocio.com", ayuda: "Empieza con https://", valido: (v) => /^https?:\/\/[^\s.]+\.[^\s]{2,}$/i.test(v) },
+};
+
+// Reglas por campo: qué caracteres acepta y qué pide.
+const REGLAS = {
+  negocio: { valido: (v) => /\p{L}/u.test(v), error: "El nombre del negocio debe llevar letras." },
+  oferta: { valido: (v) => v.length >= 3, error: "Cuéntanos un poco más de lo que ofreces." },
+  clientes: { valido: (v) => v.length >= 3, error: "Cuéntanos a quién le vendes o a quién ayudas." },
+  ciudad: { valido: (v) => /^[\p{L}][\p{L}\s.,'-]*$/u.test(v), error: "La ciudad solo lleva letras, sin números." },
+};
+
+function chips(campo, lista, { reemplaza = false } = {}) {
+  const caja = document.createElement("div");
+  caja.className = "chips";
+  for (const s of lista) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = s;
+    b.addEventListener("click", () => {
+      const actual = campo.value.trim();
+      if (reemplaza) campo.value = s;
+      else if (!actual.toLowerCase().includes(s.toLowerCase())) campo.value = actual ? `${actual}, ${s}` : s;
+      campo.dispatchEvent(new Event("input"));
+      campo.focus();
+    });
+    caja.appendChild(b);
+  }
+  return caja;
+}
+
 function pintarFormulario() {
   const form = $("#formulario");
   form.innerHTML = "";
@@ -96,47 +159,102 @@ function pintarFormulario() {
     label.textContent = p.texto + (p.obligatoria ? "" : " (opcional)");
     div.appendChild(label);
 
+    const ayuda = document.createElement("small");
     let campo;
     if (p.opciones) {
       campo = document.createElement("select");
-      campo.id = `c-${p.id}`;
-      campo.name = p.id;
       for (const o of p.opciones) {
         const op = document.createElement("option");
         op.value = o;
         op.textContent = o.charAt(0).toUpperCase() + o.slice(1);
         campo.appendChild(op);
       }
-    } else {
-      campo = document.createElement(p.area ? "textarea" : "input");
+      ayuda.textContent = "Así te hablarán tus textos y mensajes.";
+    } else if (p.id === "contacto") {
+      // Primero el tipo de contacto; el campo cambia de formato según el tipo.
+      const tipo = document.createElement("select");
+      tipo.id = "c-contacto-tipo";
+      tipo.setAttribute("aria-label", "Tipo de contacto");
+      for (const [id, c] of Object.entries(CONTACTOS)) tipo.add(new Option(c.nombre, id));
+      campo = document.createElement("input");
+      const ajustar = () => {
+        const c = CONTACTOS[tipo.value];
+        campo.type = c.tipo;
+        campo.inputMode = c.modo;
+        campo.placeholder = c.ejemplo;
+        campo.autocomplete = c.tipo === "email" ? "email" : c.tipo === "tel" ? "tel" : "off";
+        ayuda.textContent = `${c.ayuda}. Si no quieres darlo, déjalo vacío.`;
+      };
+      tipo.addEventListener("change", () => { campo.value = ""; ajustar(); });
+      const fila = document.createElement("div");
+      fila.className = "fila-contacto";
+      fila.append(tipo, campo);
       campo.id = `c-${p.id}`;
       campo.name = p.id;
       campo.maxLength = p.max;
+      div.appendChild(fila);
+      ajustar();
+    } else {
+      campo = document.createElement(p.area ? "textarea" : "input");
       if (!p.area) campo.type = "text";
+      campo.maxLength = p.max;
       if (p.obligatoria) campo.required = true;
+      if (p.id === "ciudad") campo.autocomplete = "address-level2";
+      if (p.id === "negocio") campo.autocomplete = "organization";
+      ayuda.textContent = p.id === "oferta" ? "Toca una sugerencia o escribe lo tuyo. Si pones precios, que sean los reales: no inventamos ninguno." : `Máximo ${p.max} caracteres`;
     }
-    div.appendChild(campo);
-
-    const ayuda = document.createElement("small");
-    ayuda.textContent = `Máximo ${p.max} caracteres`;
+    if (p.id !== "contacto") {
+      campo.id = `c-${p.id}`;
+      campo.name = p.id;
+      div.appendChild(campo);
+    }
+    // Las sugerencias del perfil se pintan al elegirlo (ver pintarSugerencias).
+    if (SUGERENCIAS[p.id]) {
+      const lugar = document.createElement("div");
+      lugar.id = `sug-${p.id}`;
+      div.appendChild(lugar);
+    }
+    // Quita el aviso de error en cuanto la persona corrige.
+    campo.addEventListener("input", () => campo.removeAttribute("aria-invalid"));
     div.appendChild(ayuda);
     form.appendChild(div);
+  }
+}
+
+function pintarSugerencias(perfil) {
+  for (const id of ["oferta", "clientes", "ciudad"]) {
+    const lugar = $(`#sug-${id}`);
+    if (!lugar) continue;
+    const lista = Array.isArray(SUGERENCIAS[id]) ? SUGERENCIAS[id] : SUGERENCIAS[id][perfil] ?? [];
+    lugar.replaceChildren(chips($(`#c-${id}`), lista, { reemplaza: id === "ciudad" }));
   }
 }
 
 function leerRespuestas() {
   const datos = {};
   for (const p of PREGUNTAS) {
-    datos[p.id] = $(`#c-${p.id}`).value.trim();
+    datos[p.id] = $(`#c-${p.id}`).value.trim().replace(/\s+/g, " ");
   }
+  // El contacto se guarda con su tipo, por ejemplo "WhatsApp 55 1234 5678".
+  if (datos.contacto) datos.contacto = `${CONTACTOS[$("#c-contacto-tipo").value].nombre} ${datos.contacto}`;
   return datos;
 }
 
 function validar(respuestas) {
   for (const p of PREGUNTAS) {
-    const v = respuestas[p.id];
-    if (p.obligatoria && !v) return `Falta responder: ${p.texto}`;
-    if (v.length > p.max) return `"${p.texto}" pasa de ${p.max} caracteres`;
+    let v = respuestas[p.id];
+    const campo = $(`#c-${p.id}`);
+    const marcar = (msj) => { campo.setAttribute("aria-invalid", "true"); campo.focus(); return msj; };
+    if (p.obligatoria && !v) return marcar(`Falta responder: ${p.texto}`);
+    if (v.length > p.max) return marcar(`"${p.texto}" pasa de ${p.max} caracteres`);
+    if (!v) continue;
+    if (p.id === "contacto") {
+      const c = CONTACTOS[$("#c-contacto-tipo").value];
+      v = $("#c-contacto").value.trim();
+      if (!c.valido(v)) return marcar(`El ${c.nombre} no tiene el formato correcto. Ejemplo: ${c.ejemplo}`);
+    } else if (REGLAS[p.id] && !REGLAS[p.id].valido(v)) {
+      return marcar(REGLAS[p.id].error);
+    }
   }
   return null;
 }
@@ -303,6 +421,7 @@ $("#volver").addEventListener("click", () => mostrar("perfil"));
 
 $("#otra").addEventListener("click", () => {
   $("#formulario").reset();
+  $("#c-contacto-tipo")?.dispatchEvent(new Event("change"));
   perfilElegido = null;
   for (const b of document.querySelectorAll(".perfil")) b.classList.remove("elegido");
   mostrar("perfil");
