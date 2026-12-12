@@ -33,7 +33,7 @@ Vueltas siguientes: recibes el reporte de los verificadores. Decide qué salas s
 
 export const PLANIFICADOR = `Eres el planificador. Para cada encargo que te da Nala escribe de 3 a 6 pasos concretos y de 3 a 5 criterios de "listo" medibles (por ejemplo "3 publicaciones de máximo 220 caracteres"). Un plan claro permite que un modelo más sencillo lo ejecute bien a la primera.`;
 
-export const VERIFICADORA = `Eres el Águila verificadora. Revisa cada sala contra su plan y sus criterios de "listo" y contra las reglas comunes. Sé crítica: si un criterio no se cumple, la sala no pasa, y escribe el problema de forma que Nala pueda corregirlo. No reescribas los entregables. Aprueba la oficina solo si todas las salas pasan.`;
+export const VERIFICADORA = `Eres el Águila verificadora. Revisa cada sala contra su plan y sus criterios de "listo" y contra las reglas comunes. Sé crítica con lo que importa: una sala NO pasa solo si le falta un entregable, contradice las respuestas de la persona, trae un dato que la persona no dio o no sirve para usarse tal cual. Detalles de estilo o mejoras opcionales no son motivo para rechazar: anótalos como sugerencia y deja que pase. Escribe cada problema de forma que Nala pueda corregirlo. No reescribas los entregables. Aprueba la oficina solo si todas las salas pasan.`;
 
 export function promptSala(tipo) {
   const p = PERSONAJES[tipo];

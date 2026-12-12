@@ -33,4 +33,4 @@ export const LIMITES = {
 };
 
 // Versión del "equipo": si cambian modelos o prompts, cambia la huella y no se reutilizan oficinas viejas.
-export const VERSION_EQUIPO = "2026-12-12.1";
+export const VERSION_EQUIPO = "2026-12-12.2";

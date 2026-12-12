@@ -101,17 +101,19 @@ export async function armarOficina({ perfilId, respuestas, cliente, env = {}, al
 
       // 4b. Águila (IA), solo si el código no encontró nada: no se paga por revisar lo que ya sabemos que falla.
       if (!reporte.length) {
-        evento({ quien: "verificador", fase: "verifica", vuelta, texto: "El águila revisa la oficina" });
+        const aRevisar = vuelta === 1 ? resultados : Object.fromEntries(encargos.map((e) => [e.sala_id, resultados[e.sala_id]]));
+        evento({ quien: "verificador", fase: "verifica", vuelta, texto: vuelta === 1 ? "El águila revisa la oficina" : `El águila revisa lo corregido (${Object.keys(aRevisar).length} sala(s))` });
         const revision = await llamar({
           papel: "verificador",
           quien: "aguila",
           prompt: VERIFICADORA,
           esquema: ESQUEMA_VERIFICADORA,
-          entrada: `${contexto}\n\nPlanes:\n${JSON.stringify(planes, null, 2)}\n\nEntregables:\n${JSON.stringify(resultados, null, 2)}`,
+          // En vueltas de corrección solo revisa lo que se rehízo: lo que ya pasó no se vuelve a pagar ni a rechazar.
+          entrada: `${contexto}\n\nPlanes:\n${JSON.stringify(planes, null, 2)}\n\nEntregables a revisar:\n${JSON.stringify(aRevisar, null, 2)}`,
         });
         // Lo que manda es la revisión sala por sala, no el "aprobado" general: si el águila se contradice,
         // una sala marcada como "no pasa" se rehace aunque diga "aprobado".
-        reporte = (revision.revision ?? []).filter((r) => !r.pasa && salas[r.sala_id]);
+        reporte = (revision.revision ?? []).filter((r) => !r.pasa && salas[r.sala_id] && r.sala_id in aRevisar);
         if (!revision.aprobado && !reporte.length) {
           evento({ quien: "verificador", fase: "verifica", vuelta, texto: "El águila no aprobó pero no señaló ninguna sala: se toma su revisión sala por sala" });
         }
@@ -131,7 +133,12 @@ export async function armarOficina({ perfilId, respuestas, cliente, env = {}, al
       pendientes = new Map(reporte.map((r) => [r.sala_id, r.problemas ?? []]));
 
       // 5. El reporte regresa a Nala, que decide qué se rehace y con qué corrección.
-      evento({ quien: "nala", fase: "replanea", vuelta, texto: `Nala revisa el reporte (${reporte.length} sala(s))` });
+      evento({
+        quien: "nala",
+        fase: "replanea",
+        vuelta,
+        texto: `Nala revisa el reporte (${reporte.length} sala(s)): ${reporte.map((r) => `${r.sala_id}: ${(r.problemas ?? []).join("; ")}`).join(" | ").slice(0, 400)}`,
+      });
       orden = await llamar({
         papel: "orquestador",
         quien: "nala",
