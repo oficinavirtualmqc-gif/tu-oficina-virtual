@@ -9,7 +9,7 @@
 - **Paquetes:** https://tov-deskathon.pages.dev/paquetes/
 - **Video (2 min):** [POR CONFIRMAR]
 - **MCP para otros agentes:** `POST https://tov-deskathon.pages.dev/mcp` (`listar_perfiles`, `armar_oficina`, `ver_oficina`)
-- **Panel para Deska:** `deska-panel/`
+- **Panel para Deska:** `deska-panel/` (cómo instalarlo en "Integración con Deska")
 
 ## En 30 segundos
 
@@ -112,6 +112,30 @@ Detalle en `src/oficina/modelos.js` y `src/motor/ciclo.js`. Las decisiones y su 
 - **Ojos:** capturas reales en el navegador, en celular y computadora (`docs/capturas/`).
 - **Revisión independiente:** Dex (Claude Code en Deska) revisó el código sin editarlo y encontró 9 fallas; las correcciones tienen su prueba en `tests/revision-dex.test.js`.
 - **Prueba real con la API:** encontró dos fallas más (la sala no recibía su entrega anterior y el águila revisaba de más), ya corregidas.
+
+## Integración con Deska
+
+### 1. Como community panel (el producto dentro del lienzo)
+
+El panel está en `deska-panel/`: el mismo formulario de 8 perfiles y 6 preguntas, con los pasos de los agentes en vivo. Llama a la API pública (`tov-deskathon.pages.dev`, declarada en `network`).
+
+Para instalarlo:
+1. Descarga este repositorio (o clónalo) en tu computadora.
+2. En Deska abre la biblioteca de paneles (**Ctrl/Cmd + Shift + E**) → **Community** → **Build a panel** → **Load a folder**.
+3. Elige la carpeta `deska-panel`. Deska revisa el paquete y muestra lo que haya que corregir en **What to fix**.
+4. Agrega el panel al lienzo, elige tu negocio, contesta las preguntas y pulsa **"Armar mi oficina"**. Al terminar, el panel te da el enlace de tu oficina y su costo en IA.
+
+### 2. Para que otros agentes de Deska usen sus acciones (MCP)
+
+Cualquier agente que hable MCP puede armar y leer oficinas. Por ejemplo, en una tarea de Deska con Claude Code:
+
+```bash
+claude mcp add --transport http tu-oficina-virtual https://tov-deskathon.pages.dev/mcp
+```
+
+Después basta con pedirle: *"Arma una oficina para una estética en Puebla que se llama Brillo"*. El agente usa `listar_perfiles`, `armar_oficina` y `ver_oficina`.
+
+> Por qué el MCP es remoto: Deska no deja que un panel con acciones para agentes (`agent`) también salga a internet (`network`), y armar una oficina necesita la API. Por eso las acciones viven en el servidor MCP y el panel queda como la interfaz para personas.
 
 ## Probarlo en tu computadora
 
