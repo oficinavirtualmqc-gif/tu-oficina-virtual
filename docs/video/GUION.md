@@ -33,6 +33,32 @@ Arely decidió armar la oficina completa **en el sitio publicado**, no dentro de
 - **Deska:** la captura del panel "Tu Oficina Virtual" en el lienzo de Deska, junto a los archivos del proyecto (12 dic, 07:11), recortada sin la barra de Windows. El MCP se queda como estaba.
 - **Detalle conocido:** la voz dice "en tres minutos"; en pantalla se ve 1 min 53 s.
 
+## Versión 3 (grabada, 12 dic): "operar desde el celular"
+Se agregan unos **30 segundos** después de "El resultado" (en la versión de 1:27 caben y queda en **~1:57**). Todo se graba en el **producto real** (https://tov-deskathon.pages.dev), en la oficina de Laura, con la ventana en tamaño celular. Las conexiones externas están en **modo demostración** y así se dice en pantalla.
+
+| Tiempo (aprox.) | Imagen | Voz |
+|---|---|---|
+| **+0:00–0:06**<br>Catálogo digital | "Catálogo final" → Laura pone el precio del kit → **"Así se verá"**: el catálogo digital terminado → "Aprobar y publicar" | "Su catálogo digital queda listo para compartir, y solo se publica cuando ella pone los precios y lo aprueba." |
+| **+0:06–0:17**<br>Foto → Mercado Libre | **Chat con mi equipo (como en Telegram):** Laura manda la 📷 foto del té → el Mapache **ve la foto** y arma la ficha (título, descripción, características) → pregunta el precio → "250" → "sí" → **"Publicado en Mercado Libre"** con folio. Etiqueta: *Modo demostración* | "Desde el celular manda la foto de un producto. El agente la ve, arma la ficha de Mercado Libre, le pregunta el precio y, con su sí, la publica." |
+| **+0:17–0:27**<br>Video para redes | En el mismo chat: *"Hazme un video de mi té"* → Zorrita propone guion y escenas → la voz (ElevenLabs) → "sí" → **programado en Instagram, Facebook y TikTok**. Etiqueta: *Modo demostración* | "Le pide un video y su equipo escribe el guion, le pone voz y, con su aprobación, lo programa en sus redes." |
+| **+0:27–0:32**<br>Todo conectado | Diagrama: **celular/Telegram → Nala → Conejita (catálogo) · Mapache (Mercado Libre) · Zorrita + ElevenLabs (video) → redes**, con un candado "tu sí" antes de cada salida | "Muchas herramientas trabajan juntas, solas, y nada sale sin su sí." |
+
+**Voz nueva:** unas 75 palabras, con la misma voz de Laura en ElevenLabs (unos 450 créditos). El resto del audio se reutiliza.
+
+**Lo que hay que decir con honestidad en pantalla:**
+- Telegram, ElevenLabs, Mercado Libre y las redes están **en modo demostración**: el recorrido es real, pero no se publica de verdad. Cada conector se cambia por el real con las cuentas del cliente.
+- **No es automático sin permiso:** los agentes lo hacen todo solos **hasta el último paso**; publicar siempre pide el "sí" del usuario (regla del producto).
+- **Video "estilo alter ego"** [POR CONFIRMAR con Arely]: hoy el producto arma guion, escenas y voz; no genera un avatar que hable. Se dejó fuera del video.
+
+**Lo que se grabó (12 dic):**
+- Todo en la oficina real de Laura del sitio publicado. Kit de ejemplo a $650 (precio de demostración); catálogo aprobado y publicado en `/catalogo/`.
+- Foto del té generada con ElevenLabs (imagen de producto, sin personas). El Mapache la vio, armó la ficha, pidió el precio ($250) y con el «sí» dio el folio `MLM-SIM-…` (modo demostración).
+- "Hazme un video de mi té…": la Zorrita dio guion, 4 escenas y voz; con el «sí» quedó programado en Instagram, Facebook y TikTok (modo demostración).
+- Costo de IA de los tres flujos: $0.0017 USD. Total de la oficina: $0.2942 USD.
+- Voz nueva de Laura en ElevenLabs (Liza, 28 s, ~500 créditos). El bloque dura 29.2 s y, acelerado 1.15x como el resto, ~25 s.
+- 8 cuadros nuevos (05d a 05k) después de la escena del costo, cada flujo simulado con la etiqueta "Modo demostración".
+- **Duración final: 1:52.**
+
 ## Producción (decidido por Arely)
 
 **Formato:** horizontal **16:9** (1920 × 1080), porque el jurado lo verá en YouTube o Drive. Las tomas del celular van al centro, en un marco de teléfono, con fondo de la marca a los lados.
