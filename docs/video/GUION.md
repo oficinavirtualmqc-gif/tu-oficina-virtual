@@ -23,6 +23,33 @@
 
 Voz: unas 205 palabras. El inicio va rápido a propósito (hook y dolor, unas 3 palabras por segundo); el resto, con calma. Si se pasa, recorta primero la toma de la oficina real, nunca la de Deska: vale hasta 10 puntos extra.
 
+## Producción (decidido por Arely)
+
+**Formato:** horizontal **16:9** (1920 × 1080), porque el jurado lo verá en YouTube o Drive. Las tomas del celular van al centro, en un marco de teléfono, con fondo de la marca a los lados.
+
+**Laura es presentadora y usuaria a la vez:**
+- **Como presentadora** pone la voz de todo el video y aparece en el hook (0:00–0:10) y en el cierre (1:50–2:00).
+- **Como usuaria** es quien arma su oficina en la grabación real (0:10–1:10): sus manos, su celular y su negocio.
+- **Es un personaje ficticio.** En el cierre va un texto pequeño: *"Laura es un personaje de demostración"*. No es un testimonio ni un caso real.
+
+**ElevenLabs para imágenes, voz y sonido:**
+- **Imágenes:** solo para lo que no es el producto, es decir, Laura en el hook y en el cierre y el montaje de los 8 avatares. Todo lo que muestra el producto es **grabación de pantalla real**, nunca imagen generada. El jurado califica que funcione de punta a punta.
+- **Voz:** la voz de Laura, en español de México, cálida y clara.
+- **Sonido:** efectos que acompañan la historia:
+  - 0:00–0:03: zumbido de notificaciones de WhatsApp que se amontonan.
+  - 0:03–0:10: tecleo y un "tic" en cada avatar.
+  - 0:30–0:50: un sonido suave por cada sala "entregada" y uno más claro cuando el águila aprueba.
+  - 1:10–1:35: un tono de alto cuando se aprieta el botón de emergencia.
+  - Música de fondo tranquila en todo el video, que baja cuando habla Laura.
+
+**Niveles de audio** (la última configuración de Multimedia, `musica_original.py`):
+- **La voz manda:** es lo más alto del video.
+- **Música y efectos:** pico de **−8 dB como máximo**, siempre por debajo de la voz.
+- Ningún efecto tapa una palabra; si coinciden, el efecto baja o se mueve.
+- Antes de exportar, escucha todo de corrido con audífonos.
+
+**Costo:** usa créditos de la cuenta de ElevenLabs. Genera primero la voz y revísala antes de pedir imágenes y efectos, para no pagar dos veces.
+
 ## Antes de grabar
 - [ ] Ensaya en voz alta con cronómetro: **2:00 como máximo**.
 - [ ] Graba la pantalla del celular (o la computadora en tamaño celular) **de corrido**, desde abrir el enlace hasta ver la oficina.
