@@ -7,7 +7,7 @@
 - **Pruébalo:** https://tov-deskathon.pages.dev (con IA real; armar una oficina tarda unos 4 minutos)
 - **Oficina de ejemplo ya armada:** https://tov-deskathon.pages.dev/oficina/?id=91697149fe028e16e022031e
 - **Paquetes:** https://tov-deskathon.pages.dev/paquetes/
-- **Video (2 min):** [POR CONFIRMAR]
+- **Video (1:52):** https://youtu.be/nxp9q7Bzw1Y
 - **MCP para otros agentes:** `POST https://tov-deskathon.pages.dev/mcp` (`listar_perfiles`, `armar_oficina`, `ver_oficina`)
 - **Panel para Deska:** `deska-panel/` (cómo instalarlo en "Integración con Deska")
 
